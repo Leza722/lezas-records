@@ -1,0 +1,3903 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #c5a9d8;
+}
+
+/* Background */
+
+.album-world {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    background-image: url("assets/images/albums/midnight-mirage/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Back Button */
+
+.back-button {
+    position: absolute;
+    top: 4%;
+    left: 3%;
+    z-index: 10000;
+
+    padding: 12px 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+
+    background: rgba(255, 240, 250, 0.35);
+    backdrop-filter: blur(8px);
+
+    color: #514268;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: rgba(255, 240, 250, 0.85);
+    box-shadow: 0 0 20px #ffe3f5;
+    transform: translateY(-3px);
+}
+
+/* All Album Items */
+
+.album-item {
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.album-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    user-select: none;
+    pointer-events: none;
+
+    filter: drop-shadow(5px 8px 6px rgba(65, 40, 90, 0.22));
+
+    transition: filter 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Hover Effect */
+
+.album-item:hover img {
+    filter:
+        drop-shadow(0 0 8px #fff0ff)
+        drop-shadow(0 0 18px #efb8ff);
+
+    transform: scale(1.04);
+}
+
+/* Dragging Effect */
+
+.album-item.dragging {
+    cursor: grabbing;
+}
+
+.album-item.dragging img {
+    transform: scale(1.06);
+    filter: drop-shadow(8px 12px 10px rgba(65, 40, 90, 0.3));
+}
+
+/* Photobook */
+
+.photobook {
+    width: clamp(120px, 24vw, 360px);
+    left: 20%;
+    top: 15%;
+    z-index: 4;
+}
+
+/* Lyrics Sheet */
+
+.lyrics {
+    width: clamp(110px, 25vw, 350px);
+    left: 55%;
+    top: 19%;
+    z-index: 3;
+}
+
+/* CD */
+
+.cd {
+    width: clamp(80px, 15vw, 210px);
+    left: 18%;
+    top: 65%;
+    z-index: 2;
+}
+
+/* Random Card */
+
+.random-card {
+    width: clamp(100px, 21vw, 300px);
+    left: 58%;
+    top: 65%;
+    z-index: 5;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+    .photobook {
+        width: 38vw;
+        left: 8%;
+        top: 20%;
+    }
+
+    .lyrics {
+        width: 100vw;
+        left: 53%;
+        top: 24%;
+    }
+
+    .cd {
+        width: 28vw;
+        left: 12%;
+        top: 63%;
+    }
+
+    .random-card {
+        width: 50vw;
+        left: 49%;
+        top: 65%;
+    }
+}
+/* Updated item sizes and positions */
+
+.photobook {
+    width: 36vw;
+    left: 15%;
+    top: 12%;
+}
+
+.lyrics {
+    width:40vw;
+    left: 52%;
+    top: 15%;
+}
+
+.cd {
+    width: 30vw;
+    left: 23%;
+    top: 64%;
+}
+
+.random-card {
+    width: 32vw;
+    left: 54%;
+    top: 58%;
+}
+/* Natural rotation angles */
+
+.photobook {
+    rotate: -6deg;
+}
+
+.lyrics {
+    rotate: 8deg;
+}
+
+.cd {
+    rotate: -12deg;
+}
+
+.random-card {
+    rotate: 2deg;
+}
+.album-item img {
+    filter: drop-shadow(
+        4px 8px 5px rgba(75, 45, 110, 0.22)
+    );
+}
+
+/* =========================
+   CINEMATIC ALBUM INTRO
+========================= */
+
+.album-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    background: #191722;
+    color: #f2e5dc;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Georgia, serif;
+    text-align: center;
+
+    opacity: 1;
+    transition: opacity 1.2s ease;
+}
+
+/* Opening story */
+
+.intro-story {
+    position: absolute;
+    width: 90%;
+    transition: opacity 0.8s ease;
+}
+
+.intro-story p {
+    font-size: clamp(16px, 2vw, 30px);
+    font-style: italic;
+    font-weight: normal;
+    line-height: 1.8;
+    margin: 15px 0;
+
+    opacity: 0;
+    transform: translateY(12px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.intro-story p.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.intro-story.fade-out {
+    opacity: 0;
+}
+
+/* Album title */
+
+.intro-title {
+    position: absolute;
+    width: 90%;
+    opacity: 0;
+    transform: translateY(10px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.intro-title.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.intro-title h1 {
+    font-size: clamp(36px, 6vw, 90px);
+    font-weight: normal;
+    font-style: italic;
+    color: #efd3e5;
+    margin: 24px 0;
+}
+
+.intro-title span {
+    font-family: monospace;
+    font-size: clamp(10px, 1vw, 15px);
+    letter-spacing: 4px;
+    color: #b9a6ce;
+}
+
+/* Skip button */
+
+#skip-intro {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+
+    border: 1px solid #82738f;
+    border-radius: 30px;
+    padding: 10px 20px;
+
+    background: transparent;
+    color: #cdbed8;
+
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#skip-intro:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Fade out the introduction */
+
+.album-intro.finished {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hide objects before introduction ends */
+
+.album-world:not(.revealed) .album-item {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Album items entrance animation */
+
+.album-world.revealed .album-item {
+    animation: itemReveal 1s ease backwards;
+}
+
+.album-world.revealed .photobook {
+    animation-delay: 0.1s;
+}
+
+.album-world.revealed .lyrics {
+    animation-delay: 0.3s;
+}
+
+.album-world.revealed .cd {
+    animation-delay: 0.5s;
+}
+
+.album-world.revealed .random-card {
+    animation-delay: 0.7s;
+}
+
+@keyframes itemReveal {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-intro,
+    .intro-story,
+    .intro-story p,
+    .intro-title {
+        transition: none;
+    }
+
+    .album-world.revealed .album-item {
+        animation: none;
+    }
+}
+
+
+/* =========================
+   INDEPENDENT MUSIC CD
+========================= */
+
+.music-cd {
+    position: absolute;
+
+    left: 4%;
+    bottom: 4%;
+
+    width: clamp(100px, 14vw, 210px);
+
+    z-index: 9000;
+    text-align: center;
+    user-select: none;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 1.2s ease;
+}
+
+/* Appear after the introduction */
+
+.album-world.revealed .music-cd {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Clickable CD */
+
+.cd-button {
+    display: block;
+    width: 100%;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    transition: filter 0.4s ease,
+                transform 0.4s ease;
+}
+
+.cd-button:hover {
+    transform: scale(1.05);
+
+    filter: drop-shadow(
+        0 0 12px rgba(255, 225, 245, 0.9)
+    );
+}
+
+/* CD rotation */
+
+.spinning-cd {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    transform-origin: center center;
+
+    animation: musicDiscSpin 8s linear infinite;
+    animation-play-state: paused;
+
+    filter: drop-shadow(
+        3px 5px 5px rgba(75, 45, 110, 0.2)
+    );
+}
+
+.music-cd.playing .spinning-cd {
+    animation-play-state: running;
+}
+
+@keyframes musicDiscSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Music status */
+
+.music-status {
+    margin-top: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: #79618f;
+
+    transition: color 0.3s ease;
+}
+
+.music-cd.playing .music-status {
+    color: #60467f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinning-cd {
+        animation: none;
+    }
+}
+
+/* =========================
+   PHOTOBOOK
+========================= */
+
+.photobook-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 8000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(40, 26, 65, 0.55);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.6s ease,
+                visibility 0.6s ease;
+}
+
+.photobook-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* Close button */
+
+.book-close {
+    position: absolute;
+    top: 4%;
+    right: 4%;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid #f9e4e0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff0df;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+.book-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Book container */
+
+.book-container {
+    width: min(78vw, 1100px);
+
+    transform: scale(0.8) translateY(35px);
+
+    transition: transform 0.7s ease;
+}
+
+.photobook-overlay.open .book-container {
+    transform: scale(1) translateY(0);
+}
+
+.book-heading {
+    margin-bottom: 18px;
+
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    color: #ffe8d8;
+}
+
+/* Open book */
+
+.open-book {
+    position: relative;
+
+    padding: 8px;
+
+    background: #79639f;
+
+    border: 2px solid #d7b5d5;
+    border-radius: 8px;
+
+    box-shadow:
+        0 5px 0 #b99dc8,
+        0 9px 0 #e6cbdc,
+        0 14px 0 #79639f,
+        0 25px 60px rgba(25, 15, 50, 0.35);
+}
+
+/* Page spreads */
+
+.book-spread {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+}
+
+.book-spread.active {
+    display: grid;
+    animation: bookPageReveal 0.6s ease;
+}
+
+@keyframes bookPageReveal {
+    from {
+        opacity: 0.35;
+        transform: perspective(1600px) rotateY(-7deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(1600px) rotateY(0deg);
+    }
+}
+
+/* Individual pages */
+
+.book-page {
+    position: relative;
+
+    height: min(63vh, 600px);
+
+    padding: clamp(20px, 2.5vw, 42px);
+    padding-bottom: 55px;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+
+    font-family: Georgia, serif;
+    color: #665476;
+}
+
+.left-page {
+    background: linear-gradient(
+        to right,
+        #fff2e7 0%,
+        #fff2e7 88%,
+        #e3cdd6 100%
+    );
+
+    border-radius: 4px 0 0 4px;
+}
+
+.right-page {
+    background: linear-gradient(
+        to right,
+        #dfc7d4 0%,
+        #fae9e4 9%,
+        #fff0e7 100%
+    );
+
+    border-radius: 0 4px 4px 0;
+}
+
+/* Book spine */
+
+.open-book::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 8px;
+    bottom: 8px;
+
+    width: 2px;
+
+    background: rgba(100, 65, 110, 0.2);
+
+    pointer-events: none;
+}
+
+/* Typography */
+
+.page-category {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #9276a6;
+}
+
+.book-page h2 {
+    margin: 0 0 22px;
+
+    font-size: clamp(24px, 2.7vw, 42px);
+    font-style: italic;
+    font-weight: normal;
+
+    color: #795b99;
+}
+
+.book-page h3 {
+    margin: 20px 0 12px;
+    color: #795b99;
+}
+
+.book-page p {
+    margin: 15px 0;
+
+    font-size: clamp(13px, 1.05vw, 17px);
+    line-height: 1.75;
+}
+
+/* Project screenshots */
+
+
+/* Project screenshots */
+
+.book-photo {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 18px auto;
+
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+
+    box-shadow: 2px 4px 10px
+                rgba(100, 70, 120, 0.15);
+}
+
+/* Dear Midnight screenshot */
+
+.letter-photo {
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 29vh;
+
+    object-fit: contain;
+}
+
+/* Night Sky screenshots */
+
+.small-photo {
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 18vh;
+
+    object-fit: contain;
+
+    margin: 12px auto;
+}
+
+
+/* Page numbers */
+
+.page-number {
+    display: block;
+
+    margin-top: 20px;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    color: #9a7caa;
+}
+
+.right-page .page-number {
+    text-align: right;
+}
+
+/* Color palette */
+
+.book-palette {
+    display: flex;
+    gap: 6px;
+
+    margin: 25px 0;
+}
+
+.book-palette span {
+    flex: 1;
+    height: 65px;
+
+    border: 1px solid #e5cedb;
+    border-radius: 3px;
+}
+
+/* Creative tools */
+
+.book-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.book-tools span {
+    padding: 8px 12px;
+
+    border: 1px solid #c8add7;
+    border-radius: 4px;
+
+    background: #eee0ed;
+    color: #795b99;
+
+    font-size: 12px;
+}
+
+/* Final page */
+
+.final-page-content {
+    min-height: 80%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.book-moon {
+    font-size: 100px;
+    line-height: 1;
+
+    color: #a88bc7;
+
+    text-shadow: 0 0 20px #eac6db;
+}
+
+.visit-project {
+    display: inline-block;
+
+    margin-top: 20px;
+    padding: 14px 22px;
+
+    background: #9174b2;
+    border-radius: 30px;
+
+    color: #fff1df;
+    text-decoration: none;
+
+    transition: box-shadow 0.3s ease,
+                transform 0.3s ease;
+}
+
+.visit-project:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px #cba6db;
+}
+
+/* Navigation */
+
+.book-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 28px;
+}
+
+.book-navigation button {
+    padding: 10px 22px;
+
+    border: 1px solid #e9d2e5;
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    font-family: Georgia, serif;
+    color: #fff0e0;
+
+    cursor: pointer;
+}
+
+.book-navigation button:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.book-navigation button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+#book-page-indicator {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    color: #f5dfeb;
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+
+    .book-container {
+        width: 88vw;
+    }
+
+    .book-page {
+        height: 65vh;
+        padding: 15px;
+    }
+
+    .book-page h2 {
+        font-size: 21px;
+    }
+
+    .book-page p {
+        font-size: 12px;
+    }
+
+    .book-navigation button {
+        padding: 8px 12px;
+    }
+
+}
+/* =========================
+   PHOTOBOOK IMMERSIVE MODE
+========================= */
+
+/* Hide CD and back button when photobook is open */
+
+body:has(.photobook-overlay.open) .music-cd,
+body:has(.photobook-overlay.open) .back-button {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Keep the photobook above all album items */
+
+.photobook-overlay {
+    z-index: 20000;
+}
+/* Enlarge the photobook */
+
+.book-container {
+    width: min(86vw, 1300px);
+}
+
+.book-page {
+    height: min(70vh, 720px);
+}
+
+/* =========================
+   FINAL PHOTOBOOK PAGE
+========================= */
+
+.final-page-content {
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    text-align: center;
+}
+
+/* Small decorative title */
+
+.final-subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a083b4;
+
+    margin: 4px 0;
+}
+
+/* Album artwork */
+
+.final-cover {
+    display: block;
+
+    width: 52%;
+    max-width: 270px;
+    max-height: 30vh;
+
+    object-fit: contain;
+
+    border-radius: 3px;
+
+    transform: rotate(-3deg);
+
+    box-shadow:
+        4px 6px 0 #d9bfd9,
+        6px 10px 20px rgba(91, 61, 120, 0.2);
+
+    transition: transform 0.4s ease;
+}
+
+.final-cover:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* Closing message */
+
+.final-page .final-quote {
+    max-width: 90%;
+
+    margin: 5px auto;
+
+    font-family: Georgia, serif;
+    font-size: clamp(13px, 1.1vw, 17px);
+    font-style: italic;
+    line-height: 1.7;
+
+    color: #806493;
+}
+
+/* Dream world ticket */
+
+.dream-ticket {
+    position: relative;
+
+    display: flex;
+    align-items: stretch;
+
+    width: 92%;
+    max-width: 450px;
+
+    margin: 8px auto;
+
+    background: linear-gradient(
+        135deg,
+        #7764a5,
+        #a482ba
+    );
+
+    border: 1px solid #e6c9dc;
+    border-radius: 9px;
+
+    color: #ffe8c8;
+    text-decoration: none;
+
+    box-shadow: 3px 6px 12px
+                rgba(100, 65, 130, 0.2);
+
+    transform: rotate(2deg);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.dream-ticket:hover {
+    transform: rotate(0deg) translateY(-5px);
+
+    box-shadow:
+        0 0 20px rgba(177, 137, 211, 0.6),
+        3px 8px 16px rgba(100, 65, 130, 0.2);
+}
+
+/* Main ticket section */
+
+.ticket-main {
+    flex: 1;
+
+    padding: 16px 18px;
+
+    text-align: left;
+}
+
+.ticket-label {
+    display: block;
+
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.ticket-main h3 {
+    margin: 12px 0;
+
+    font-family: Georgia, serif;
+    font-size: clamp(16px, 1.6vw, 25px);
+    font-style: italic;
+    font-weight: normal;
+
+    color: #ffe8c8;
+}
+
+.ticket-destination {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* Detachable ticket stub */
+
+.ticket-stub {
+    width: 22%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border-left: 1px dashed #e9cfe2;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.ticket-arrow {
+    font-size: 30px;
+}
+
+/* Ticket cutouts */
+
+.dream-ticket::before,
+.dream-ticket::after {
+    content: "";
+
+    position: absolute;
+    right: calc(22% - 6px);
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+    background: #fbe9e3;
+}
+
+.dream-ticket::before {
+    top: -6px;
+}
+
+.dream-ticket::after {
+    bottom: -6px;
+}
+
+/* Keep the book usable on smaller screens */
+
+@media (max-width: 700px) {
+    .book-container {
+        width: 92vw;
+    }
+
+    .book-page {
+        height: 65vh;
+    }
+
+    .final-cover {
+        width: 75%;
+    }
+
+    .ticket-main {
+        padding: 10px;
+    }
+
+    .ticket-stub {
+        display: none;
+    }
+
+    .dream-ticket::before,
+    .dream-ticket::after {
+        display: none;
+    }
+}
+/* Final page layout */
+
+.final-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.final-page-content {
+    flex: 1;
+    justify-content: center;
+    gap: 22px;
+}
+
+.final-cover {
+    width: 55%;
+    max-width: 300px;
+    max-height: 32vh;
+    object-fit: contain;
+}
+
+.final-page .page-number {
+    margin-top: auto;
+    margin-bottom: 0;
+}
+
+/* =========================
+   DEVELOPMENT PAGE
+========================= */
+
+.development-page .book-palette {
+    margin: 15px 0 18px;
+}
+
+.development-page .book-palette span {
+    height: 42px;
+}
+
+.design-section {
+    margin: 14px 0;
+}
+
+.design-section + .design-section {
+    border-top: 1px solid rgba(145, 110, 170, 0.2);
+    padding-top: 12px;
+}
+
+.design-section h3 {
+    margin: 0 0 8px;
+
+    font-size: clamp(15px, 1.3vw, 21px);
+    font-weight: normal;
+
+    color: #795b99;
+}
+
+.design-section p {
+    margin: 6px 0;
+
+    font-size: clamp(12px, 0.95vw, 15px);
+    line-height: 1.6;
+}
+
+
+/* =========================
+   USER JOURNEY FLOWCHART
+========================= */
+
+.journey-map {
+    margin: 12px auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: Georgia, serif;
+}
+
+.journey-start {
+    padding: 8px 24px;
+
+    background: #ddc8e6;
+    border: 1px solid #c5a7d6;
+    border-radius: 5px;
+
+    font-size: 14px;
+    color: #795b99;
+}
+
+.journey-connector {
+    position: relative;
+
+    width: 1px;
+    height: 14px;
+
+    background: #b397c5;
+}
+
+.journey-branches {
+    position: relative;
+
+    display: flex;
+    gap: 18px;
+
+    width: 100%;
+
+    padding-top: 14px;
+}
+
+.journey-branches::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+
+    border-top: 1px solid #b397c5;
+}
+
+.journey-option {
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+    padding: 10px 6px;
+
+    background: #eee0ed;
+    border: 1px solid #d1b8db;
+    border-radius: 5px;
+
+    color: #795b99;
+}
+
+.journey-option::before {
+    content: "";
+
+    position: absolute;
+    top: -15px;
+    left: 50%;
+
+    width: 1px;
+    height: 14px;
+
+    background: #b397c5;
+}
+
+.journey-option strong {
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.journey-option span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: #9276a6;
+}
+
+
+/* =========================
+   FINAL PAGE
+========================= */
+
+.final-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.final-page-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    width: 100%;
+    min-height: 0;
+
+    gap: 14px;
+}
+
+
+/* Smaller album cover */
+
+.final-cover {
+    width: 34%;
+    max-width: 200px;
+    max-height: 21vh;
+
+    height: auto;
+    object-fit: contain;
+
+    margin: 8px auto;
+
+    transform: rotate(-4deg);
+}
+
+
+/* Closing title */
+
+.final-page .final-heading {
+    margin: 10px 0 0;
+
+    font-size: clamp(22px, 2.2vw, 34px);
+
+    text-align: center;
+    color: #795b99;
+}
+
+.final-page .final-quote {
+    margin: 0 auto;
+
+    max-width: 90%;
+
+    font-size: clamp(12px, 1vw, 16px);
+    line-height: 1.6;
+}
+
+
+/* =========================
+   CLICK INDICATOR
+========================= */
+
+.ticket-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 3px;
+
+    margin-top: 8px;
+
+    color: #795b99;
+}
+
+.ticket-prompt span {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ticket-down-arrow {
+    font-size: 26px;
+    line-height: 1;
+
+    animation: ticketArrowBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes ticketArrowBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+
+/* =========================
+   INTERACTIVE TICKET
+========================= */
+
+.dream-ticket {
+    flex-shrink: 0;
+
+    width: 94%;
+    max-width: 500px;
+
+    margin: 5px auto;
+
+    background: linear-gradient(
+        135deg,
+        #695097,
+        #9270b2
+    );
+
+    border: 2px solid #d4b4dc;
+
+    cursor: pointer;
+
+    transform: rotate(0deg);
+
+    animation: ticketGlow 3s ease-in-out infinite;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* Gentle glowing animation */
+
+@keyframes ticketGlow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(151, 111, 190, 0.3),
+            3px 6px 12px rgba(90, 60, 120, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 22px rgba(151, 111, 190, 0.65),
+            3px 6px 16px rgba(90, 60, 120, 0.3);
+    }
+
+}
+
+
+/* Strong hover feedback */
+
+.dream-ticket:hover,
+.dream-ticket:focus-visible {
+    animation: none;
+
+    transform: translateY(-5px) scale(1.035);
+
+    background: linear-gradient(
+        135deg,
+        #7958ad,
+        #aa85c7
+    );
+
+    box-shadow:
+        0 0 25px rgba(170, 120, 210, 0.75),
+        0 12px 25px rgba(90, 60, 120, 0.3);
+}
+
+.dream-ticket:focus-visible {
+    outline: 2px solid #795b99;
+    outline-offset: 5px;
+}
+
+.dream-ticket:active {
+    transform: scale(0.98);
+}
+
+.ticket-main {
+    padding: 17px 20px;
+}
+
+.ticket-main h3 {
+    margin: 10px 0;
+
+    font-size: clamp(18px, 1.8vw, 28px);
+
+    color: #ffe4ae;
+}
+
+.ticket-destination {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+
+    color: #fff1df;
+}
+
+.ticket-arrow {
+    transition: transform 0.3s ease;
+}
+
+.dream-ticket:hover .ticket-arrow {
+    transform: translate(4px, -4px);
+}
+
+.ticket-hint {
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+
+    color: #9276a6;
+}
+
+
+/* =========================
+   CONSISTENT PAGE NUMBERS
+========================= */
+
+.book-page {
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.book-page .page-number {
+    position: absolute;
+
+    bottom: 16px;
+    left: 30px;
+
+    margin: 0;
+}
+
+.right-page .page-number {
+    left: auto;
+    right: 30px;
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dream-ticket,
+    .ticket-down-arrow {
+        animation: none;
+    }
+
+}
+
+/* =========================
+   HANDWRITTEN LYRICS LETTER
+========================= */
+
+
+/* Background overlay */
+
+.lyrics-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 30000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5vh 5vw;
+
+    box-sizing: border-box;
+
+    background: rgba(57, 39, 77, 0.65);
+    backdrop-filter: blur(7px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.lyrics-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* =========================
+   LETTER PAPER
+========================= */
+
+.lyrics-paper {
+    position: relative;
+
+    width: min(76vw, 950px);
+    max-height: 88vh;
+
+    padding: clamp(28px, 4vw, 65px);
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+
+    background: linear-gradient(
+        135deg,
+        #fff5e5 0%,
+        #fff0e6 45%,
+        #fbe5e5 100%
+    );
+
+    border: none;
+    border-radius: 3px;
+
+    color: #665078;
+
+    box-shadow:
+        5px 6px 0 #d8bfd6,
+        0 20px 60px rgba(38, 20, 55, 0.35);
+
+    scrollbar-width: thin;
+    scrollbar-color: #c9acd4 transparent;
+}
+
+
+/* =========================
+   DEAR LISTENER
+========================= */
+
+.letter-greeting {
+    margin: 0 0 22px;
+
+    font-family:
+        "Caveat",
+        "Bradley Hand",
+        cursive;
+
+    font-size: clamp(38px, 4vw, 58px);
+
+    font-weight: 600;
+    line-height: 1.2;
+
+    color: #805d96;
+
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+
+/* =========================
+   HANDWRITTEN BODY TEXT
+========================= */
+
+.letter-body {
+    font-family:
+        "Kalam",
+        "Bradley Hand",
+        cursive;
+
+    font-size: clamp(16px, 1.45vw, 22px);
+
+    font-weight: 400;
+    line-height: 1.65;
+
+    text-align: left;
+
+    color: #665078;
+}
+
+.letter-body p {
+    margin: 0 0 18px;
+}
+
+.letter-body em {
+    color: #9566aa;
+    font-style: italic;
+}
+
+
+/* Closing message */
+
+.letter-body .letter-closing {
+    margin-top: 24px;
+
+    color: #896397;
+}
+
+
+/* =========================
+   HANDWRITTEN SIGNATURE
+========================= */
+
+.letter-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    margin-top: 12px;
+
+    font-family:
+        "Caveat",
+        "Bradley Hand",
+        cursive;
+
+    color: #805d96;
+
+    transform: rotate(-3deg);
+}
+
+.letter-signature span {
+    font-size: 27px;
+}
+
+.letter-signature strong {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+
+/* =========================
+   SMALL HAND-DRAWN MOON
+========================= */
+
+.letter-doodle {
+    position: absolute;
+
+    top: 30px;
+    right: 7%;
+
+    width: 65px;
+    height: 60px;
+
+    color: #ad8dbd;
+
+    transform: rotate(10deg);
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.lyrics-close {
+    position: fixed;
+
+    top: 3vh;
+    right: 3vw;
+
+    z-index: 30001;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid #ead6e7;
+    border-radius: 50%;
+
+    background: rgba(255, 240, 229, 0.1);
+
+    color: #fff0e5;
+
+    font-size: 30px;
+    font-weight: normal;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.lyrics-close:hover {
+    background: rgba(255, 240, 229, 0.25);
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================
+   HIDE ALBUM CONTROLS
+========================= */
+
+body:has(.lyrics-overlay.open) .music-cd,
+body:has(.lyrics-overlay.open) .back-button {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================
+   SMALLER SCREENS
+========================= */
+
+@media (max-width: 700px) {
+
+    .lyrics-overlay {
+        padding: 7vh 4vw 3vh;
+    }
+
+    .lyrics-paper {
+        width: 92vw;
+        max-height: 85vh;
+
+        padding: 30px 24px;
+    }
+
+    .letter-greeting {
+        font-size: 38px;
+    }
+
+    .letter-body {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .letter-doodle {
+        width: 42px;
+        height: 40px;
+
+        top: 18px;
+        right: 20px;
+    }
+
+    .letter-signature strong {
+        font-size: 40px;
+    }
+
+    .lyrics-close {
+        top: 12px;
+        right: 12px;
+
+        width: 34px;
+        height: 34px;
+
+        font-size: 24px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lyrics-overlay,
+    .lyrics-close {
+        transition: none;
+    }
+
+}
+
+/* =====================================
+   NATURAL HANDWRITTEN PAPER TEXTURE
+===================================== */
+
+.lyrics-paper {
+    position: relative;
+
+    width: min(76vw, 950px);
+    max-height: 85vh;
+
+    padding: clamp(35px, 4.5vw, 70px);
+
+    /* Natural paper color and texture */
+
+    background-color: #f9ecdc;
+
+    background-image:
+
+        /* Fine paper grain */
+
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.11' filter='url(%23noise)'/%3E%3C/svg%3E"),
+
+        /* Soft horizontal fold */
+
+        linear-gradient(
+            180deg,
+            transparent 49%,
+            rgba(139, 104, 112, 0.035) 49.7%,
+            rgba(255, 255, 255, 0.25) 50%,
+            transparent 50.6%
+        ),
+
+        /* Natural uneven paper color */
+
+        radial-gradient(
+            ellipse at 10% 5%,
+            #fff5e6 0%,
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 95% 90%,
+            #efd7da 0%,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            125deg,
+            #f9eddd,
+            #f8e5df
+        );
+
+    background-size:
+        180px 180px,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+
+    border: none;
+    border-radius: 0;
+
+    /* Slightly tilted paper */
+
+    transform: rotate(-1deg);
+
+    /* Irregular paper edges */
+
+    clip-path: polygon(
+        0.4% 0.5%,
+        8% 0.2%,
+        17% 0.6%,
+        26% 0.1%,
+        37% 0.5%,
+        48% 0.2%,
+        59% 0.6%,
+        70% 0.1%,
+        81% 0.4%,
+        92% 0.2%,
+        99.5% 0.6%,
+
+        99.8% 12%,
+        99.4% 24%,
+        99.9% 36%,
+        99.5% 48%,
+        99.8% 60%,
+        99.4% 72%,
+        99.9% 84%,
+        99.5% 99.4%,
+
+        91% 99.7%,
+        82% 99.3%,
+        73% 99.8%,
+        64% 99.4%,
+        55% 99.9%,
+        46% 99.4%,
+        37% 99.8%,
+        28% 99.3%,
+        19% 99.8%,
+        10% 99.4%,
+        0.5% 99.7%,
+
+        0.2% 88%,
+        0.6% 76%,
+        0.1% 64%,
+        0.5% 52%,
+        0.2% 40%,
+        0.6% 28%,
+        0.1% 16%
+    );
+
+    box-shadow: none;
+
+    overflow-y: auto;
+}
+
+
+/* =====================================
+   NATURAL HANDWRITING ARRANGEMENT
+===================================== */
+
+.letter-greeting {
+    font-size: clamp(38px, 4vw, 58px);
+
+    margin-bottom: 28px;
+
+    transform: rotate(-3deg);
+
+    color: #795b8d;
+}
+
+.letter-body {
+    font-family:
+        "Kalam",
+        "Bradley Hand",
+        cursive;
+
+    font-size: clamp(16px, 1.4vw, 21px);
+
+    font-weight: 400;
+    line-height: 1.8;
+
+    letter-spacing: 0.2px;
+
+    color: #695176;
+}
+
+
+/* Slight variation between paragraphs */
+
+.letter-body p {
+    margin-bottom: 22px;
+
+    transform-origin: left center;
+}
+
+.letter-body p:nth-child(1) {
+    transform: rotate(-0.25deg);
+    margin-left: 3px;
+}
+
+.letter-body p:nth-child(2) {
+    transform: rotate(0.2deg);
+    margin-left: 10px;
+}
+
+.letter-body p:nth-child(3) {
+    transform: rotate(-0.3deg);
+    margin-left: 0;
+}
+
+.letter-body p:nth-child(4) {
+    transform: rotate(0.25deg);
+    margin-left: 7px;
+}
+
+
+/* Song names */
+
+.letter-body em {
+    color: #9b70a5;
+
+    font-style: italic;
+}
+
+
+/* Final handwritten message */
+
+.letter-body .letter-closing {
+    margin-top: 28px;
+    margin-left: 12px;
+
+    color: #956c9f;
+
+    transform: rotate(-0.6deg);
+}
+
+
+/* Personal signature */
+
+.letter-signature {
+    margin-top: 24px;
+    margin-right: 12px;
+
+    transform: rotate(-5deg);
+}
+
+.letter-signature span {
+    font-size: 28px;
+}
+
+.letter-signature strong {
+    font-size: 52px;
+}
+
+
+/* Hand-drawn moon */
+
+.letter-doodle {
+    opacity: 0.8;
+
+    transform: rotate(15deg);
+}
+
+
+/* =====================================
+   SOFTER BACKGROUND
+===================================== */
+
+.lyrics-overlay {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(115, 87, 135, 0.55),
+        rgba(48, 31, 65, 0.78)
+    );
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 700px) {
+
+    .lyrics-paper {
+        width: 92vw;
+        padding: 32px 25px;
+
+        transform: rotate(-0.5deg);
+    }
+
+    .letter-body {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .letter-signature strong {
+        font-size: 42px;
+    }
+
+}
+
+/* =====================================
+   RANDOM PHOTOCARD OVERLAY
+===================================== */
+
+.card-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 40000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(125, 91, 155, 0.65),
+        rgba(39, 24, 58, 0.85)
+    );
+
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.card-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* =====================================
+   CARD CONTAINER
+===================================== */
+
+.card-reveal-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: min(85vw, 850px);
+
+    gap: 24px;
+}
+
+.card-reveal-title {
+    margin: 0;
+
+    font-family: "Caveat", "Bradley Hand", cursive;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 600;
+
+    text-align: center;
+
+    color: #ffe9e6;
+
+    text-shadow:
+        0 0 15px rgba(238, 190, 255, 0.5);
+}
+
+
+/* =====================================
+   3D CARD FLIP
+===================================== */
+
+.flip-card {
+    width: min(65vw, 680px, 95vh);
+
+    aspect-ratio: 1.65 / 1;
+
+    perspective: 1500px;
+}
+
+.flip-card-inner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+
+/* Both sides of the card */
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    box-sizing: border-box;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+
+/* =====================================
+   CARD BACK
+===================================== */
+
+.flip-card-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flip-card-back img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 18px rgba(220, 175, 255, 0.6));
+}
+
+
+/* =====================================
+   CARD FRONT
+===================================== */
+
+.flip-card-front {
+    display: flex;
+    flex-direction: column;
+
+    padding: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #fff4e4,
+        #f7dfe5
+    );
+
+    border-radius: 12px;
+
+    transform: rotateY(180deg);
+
+    box-shadow:
+        0 0 35px rgba(222, 176, 255, 0.5),
+        0 20px 45px rgba(29, 15, 48, 0.4);
+}
+
+.flip-card-front img {
+    display: block;
+
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+
+    object-fit: contain;
+
+    background: #e7d4e5;
+
+    border-radius: 5px;
+}
+
+
+/* =====================================
+   CARD CAPTION
+===================================== */
+
+.photocard-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 12px 8px 2px;
+
+    color: #795b99;
+}
+
+.photocard-description h3 {
+    margin: 0;
+
+    font-family: "Caveat", "Bradley Hand", cursive;
+
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 600;
+}
+
+.photocard-description p {
+    margin: 3px 0 0;
+
+    font-family: "Kalam", cursive;
+
+    font-size: clamp(11px, 1.2vw, 16px);
+}
+
+.photocard-number {
+    flex-shrink: 0;
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(16px, 2vw, 26px);
+
+    transform: rotate(-5deg);
+}
+
+
+/* =====================================
+   REVEAL GLOW
+===================================== */
+
+.flip-card.reveal-glow {
+    animation: photocardGlow 1.4s ease-out;
+}
+
+@keyframes photocardGlow {
+
+    0% {
+        filter: brightness(1);
+        transform: scale(0.95);
+    }
+
+    40% {
+        filter: brightness(1.3)
+                drop-shadow(0 0 30px #dfb8ff);
+
+        transform: scale(1.04);
+    }
+
+    100% {
+        filter: brightness(1);
+        transform: scale(1);
+    }
+
+}
+
+
+/* =====================================
+   COLLECTION BUTTON
+===================================== */
+
+.card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(12px);
+
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease,
+        transform 0.4s ease;
+}
+
+.card-actions.visible {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.collect-button {
+    padding: 13px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #e3bce9,
+        #b99bd9
+    );
+
+    border: 2px solid #f8dfee;
+    border-radius: 30px;
+
+    font-family: "Caveat", "Bradley Hand", cursive;
+    font-size: 25px;
+    font-weight: 600;
+
+    color: #59416f;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 18px rgba(220, 175, 255, 0.3);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.collect-button:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.04);
+
+    background: #f1d0ef;
+
+    box-shadow:
+        0 0 30px rgba(233, 190, 255, 0.75);
+}
+
+.collect-button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.collect-button.collected {
+    background: #eee1f1;
+
+    color: #806495;
+
+    cursor: default;
+
+    box-shadow: none;
+}
+
+.collection-message {
+    margin: 0;
+
+    font-family: "Caveat", cursive;
+    font-size: 20px;
+
+    text-align: center;
+
+    color: #e8cfe9;
+}
+
+
+/* =====================================
+   CLOSE BUTTON
+===================================== */
+
+.card-close {
+    position: fixed;
+
+    top: 3vh;
+    right: 3vw;
+
+    z-index: 40001;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    border: 1px solid #ead6e7;
+    border-radius: 50%;
+
+    background: rgba(255, 240, 229, 0.1);
+
+    color: #fff0e5;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.card-close:hover {
+    transform: rotate(90deg);
+
+    background: rgba(255, 240, 229, 0.25);
+}
+
+
+/* Hide other album controls */
+
+body:has(.card-overlay.open) .music-cd,
+body:has(.card-overlay.open) .back-button {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+
+    .card-reveal-container {
+        width: 92vw;
+        gap: 18px;
+    }
+
+    .flip-card {
+        width: 88vw;
+    }
+
+    .flip-card-front {
+        padding: 8px;
+    }
+
+    .photocard-caption {
+        padding: 7px 4px 0;
+    }
+
+    .collect-button {
+        font-size: 21px;
+        padding: 10px 22px;
+    }
+
+    .collection-message {
+        font-size: 17px;
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .flip-card-inner,
+    .card-actions,
+    .card-overlay {
+        transition: none;
+    }
+
+    .flip-card.reveal-glow {
+        animation: none;
+    }
+
+}
+
+/* =====================================
+   PHOTOCARD SIZE & IMAGE IMPROVEMENT
+===================================== */
+
+.card-reveal-container {
+    width: min(92vw, 1000px);
+    gap: 26px;
+}
+
+
+/* Larger horizontal photocard */
+
+.flip-card {
+    width: min(76vw, 790px, 115vh);
+    aspect-ratio: 1.65 / 1;
+}
+
+
+/* Photocard frame */
+
+.flip-card-front {
+    padding: 13px;
+
+    border-radius: 12px;
+}
+
+
+/* Full-width image */
+
+.flip-card-front img {
+    display: block;
+
+    width: 100%;
+    height: 0;
+
+    flex: 1;
+    min-height: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: transparent;
+
+    border-radius: 5px;
+}
+
+
+/* Card caption */
+
+.photocard-caption {
+    padding: 13px 10px 5px;
+}
+
+.photocard-description h3 {
+    font-size: clamp(25px, 3.2vw, 40px);
+}
+
+.photocard-description p {
+    font-size: clamp(12px, 1.2vw, 17px);
+}
+
+.photocard-number {
+    font-size: clamp(18px, 2.2vw, 28px);
+}
+
+
+/* Reveal title */
+
+.card-reveal-title {
+    font-size: clamp(30px, 3.6vw, 50px);
+}
+
+
+/* Collection button */
+
+.collect-button {
+    font-size: 27px;
+    padding: 14px 34px;
+}
+
+
+/* Mobile adjustment */
+
+@media (max-width: 700px) {
+
+    .card-reveal-container {
+        width: 94vw;
+        gap: 18px;
+    }
+
+    .flip-card {
+        width: 90vw;
+    }
+
+    .flip-card-front {
+        padding: 8px;
+    }
+
+    .photocard-caption {
+        padding: 8px 4px 2px;
+    }
+
+    .collect-button {
+        font-size: 22px;
+        padding: 10px 24px;
+    }
+
+}
+
+/* =========================
+   Midnight Mirage Intro
+   Dreamy Color Update
+========================= */
+
+.album-intro {
+    background:
+        radial-gradient(
+            ellipse at 85% 90%,
+            rgba(198, 155, 184, 0.23),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 50% 45%,
+            #807095 0%,
+            #605579 50%,
+            #393750 100%
+        );
+
+    color: #f5e5ce;
+}
+
+/* =========================
+   Opening Story Text
+========================= */
+
+.intro-story {
+    text-align: center;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.intro-story p {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(18px, 2.2vw, 32px);
+
+    font-style: italic;
+    font-weight: 400;
+
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+
+    color: #f5e5ce;
+
+    margin: 20px 0;
+
+    text-shadow:
+        0 0 12px rgba(245, 229, 206, 0.15),
+        0 2px 5px rgba(57, 55, 80, 0.3);
+}
+
+/* =========================
+   Album Title
+========================= */
+
+.intro-title {
+    color: #f8d994;
+
+    text-shadow:
+        0 0 20px rgba(248, 217, 148, 0.25),
+        0 3px 8px rgba(57, 55, 80, 0.4);
+}
+
+.intro-title h1 {
+    color: #f8d994;
+}
+
+.intro-title p,
+.intro-title span {
+    color: #e9d6e9;
+}
+
+/* =========================
+   Mobile Adjustment
+========================= */
+
+@media (max-width: 600px) {
+
+    .intro-story p {
+        font-size: 18px;
+        line-height: 1.7;
+        margin: 18px 0;
+    }
+
+}
+
+/* Brighter Midnight Mirage Intro */
+
+.album-intro {
+    background:
+        radial-gradient(
+            ellipse at 85% 85%,
+            rgba(217, 166, 196, 0.32),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 50% 40%,
+            #9884ae 0%,
+            #79688f 55%,
+            #514b73 100%
+        );
+
+    color: #fff2d6;
+}
+
+/* Opening Story */
+
+.intro-story p {
+    color: #fff2d6;
+
+    text-shadow:
+        0 0 15px rgba(255, 242, 214, 0.2),
+        0 2px 5px rgba(51, 39, 75, 0.45);
+}
+
+/* Album Title */
+
+.intro-title h1 {
+    color: #ffe1a1;
+
+    text-shadow:
+        0 0 25px rgba(255, 225, 161, 0.35),
+        0 3px 8px rgba(51, 39, 75, 0.3);
+}
+
+.intro-title p,
+.intro-title span {
+    color: #f4e4f5;
+}
+
+/* =========================
+   Minimal Dreamy Navigation
+========================= */
+
+.skip-intro,
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 8px 2px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: #fff2d6;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(16px, 1.5vw, 22px);
+    font-style: italic;
+    font-weight: 400;
+
+    letter-spacing: 0.5px;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-shadow: none;
+    filter: none;
+    backdrop-filter: none;
+    transform: none;
+
+    transition: color 0.3s ease,
+                text-shadow 0.3s ease;
+}
+
+/* Skip Intro Position */
+
+.skip-intro {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+    z-index: 10;
+}
+
+/* Back to Records Position */
+
+.back-button {
+    position: absolute;
+    top: 4%;
+    left: 3%;
+    z-index: 10000;
+}
+
+/* Delicate Underline */
+
+.skip-intro::after,
+.back-button::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: rgba(255, 242, 214, 0.65);
+
+    transform: scaleX(0.65);
+
+    transition: transform 0.35s ease,
+                background 0.35s ease;
+}
+
+/* Arrow */
+
+.nav-arrow {
+    display: inline-block;
+    font-style: normal;
+    font-size: 1.2em;
+
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+
+.skip-intro:hover,
+.back-button:hover {
+    background: transparent;
+    color: #fff9ed;
+
+    text-shadow:
+        0 0 8px rgba(255, 242, 214, 0.7),
+        0 0 18px rgba(255, 242, 214, 0.35);
+
+    box-shadow: none;
+    transform: none;
+}
+
+.skip-intro:hover::after,
+.back-button:hover::after {
+    transform: scaleX(1);
+    background: #fff2d6;
+}
+
+.skip-intro:hover .nav-arrow {
+    transform: translateX(5px);
+}
+
+.back-button:hover .nav-arrow {
+    transform: translateX(-5px);
+}
+
+/* Click Effect */
+
+.skip-intro:active,
+.back-button:active {
+    opacity: 0.7;
+}
+
+/* Keyboard Focus */
+
+.skip-intro:focus-visible,
+.back-button:focus-visible {
+    outline: 1px solid #fff2d6;
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   REALISTIC 3D PHOTOBOOK
+========================================== */
+
+.photobook-overlay {
+    z-index: 20000;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(132, 104, 157, 0.65),
+        rgba(48, 34, 72, 0.8)
+    );
+
+    backdrop-filter: blur(10px);
+}
+
+/* Book container */
+
+.book-container {
+    width: min(82vw, 1150px);
+
+    perspective: 2200px;
+
+    transform: translateY(30px) scale(0.85);
+
+    transition: transform 0.7s ease;
+}
+
+.photobook-overlay.open .book-container {
+    transform: translateY(0) scale(1);
+}
+
+.book-close {
+    z-index: 100;
+}
+
+/* ==========================================
+   BOOK STRUCTURE
+========================================== */
+
+.open-book {
+
+    --left-thickness: 5px;
+    --right-thickness: 16px;
+
+    position: relative;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+
+    box-shadow: none;
+
+    perspective: 2000px;
+    isolation: isolate;
+
+    overflow: visible;
+}
+
+/* Purple hardcover */
+
+.book-hardcover {
+
+    position: absolute;
+
+    inset: -9px -12px -22px;
+
+    background: linear-gradient(
+        135deg,
+        #9b81bc,
+        #75609f 45%,
+        #59477f
+    );
+
+    border: 2px solid #59477f;
+
+    border-radius: 7px 7px 12px 12px;
+
+    box-shadow:
+        inset 0 0 0 3px #b39acb,
+        inset 0 0 0 5px #79619f,
+        0 5px 0 #493862,
+        0 22px 35px rgba(35, 20, 55, 0.3),
+        0 40px 70px rgba(35, 20, 55, 0.2);
+
+    z-index: -3;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   LAYERED PAPER EDGES
+========================================== */
+
+.paper-stack {
+
+    position: absolute;
+
+    top: 2px;
+
+    width: 50%;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #f9e8d8 0px,
+        #f9e8d8 2px,
+        #cbb3b7 2px,
+        #cbb3b7 3px
+    );
+
+    border: 1px solid #c3a9b5;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    transition:
+        bottom 0.8s ease,
+        transform 0.8s ease;
+}
+
+.paper-stack-left {
+
+    left: 0;
+
+    bottom: calc(-1 * var(--left-thickness));
+
+    transform: translateX(-3px);
+
+    border-radius: 4px 0 3px 7px;
+
+    box-shadow:
+        -2px 2px 0 #dfc8c6,
+        -4px 4px 0 #e8d3cd;
+}
+
+.paper-stack-right {
+
+    right: 0;
+
+    bottom: calc(-1 * var(--right-thickness));
+
+    transform: translateX(3px);
+
+    border-radius: 0 4px 7px 3px;
+
+    box-shadow:
+        2px 2px 0 #dfc8c6,
+        4px 4px 0 #e8d3cd;
+}
+
+/* ==========================================
+   INDIVIDUAL BOOK PAGES
+========================================== */
+
+.book-spread {
+    position: relative;
+
+    grid-template-columns: 1fr 1fr;
+}
+
+.book-spread.active {
+    display: grid;
+
+    animation: none;
+}
+
+.book-page {
+
+    position: relative;
+
+    height: min(65vh, 620px);
+
+    border: 1px solid #d8c0c5;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cdb5d0 transparent;
+
+    box-shadow: none;
+}
+
+/* Left paper curvature */
+
+.left-page {
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(170, 130, 155, 0.07),
+            transparent 5%,
+            transparent 75%,
+            rgba(173, 132, 158, 0.08) 88%,
+            rgba(133, 96, 126, 0.22) 97%,
+            rgba(94, 65, 94, 0.3) 100%
+        ),
+        #fff1e4;
+
+    border-radius: 4px 1px 2px 6px;
+
+    box-shadow:
+        inset -12px 0 20px -18px #765477;
+}
+
+/* Right paper curvature */
+
+.right-page {
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(94, 65, 94, 0.3) 0%,
+            rgba(133, 96, 126, 0.15) 4%,
+            transparent 15%,
+            transparent 95%,
+            rgba(170, 130, 155, 0.07)
+        ),
+        #fff1e4;
+
+    border-radius: 1px 4px 6px 2px;
+
+    box-shadow:
+        inset 12px 0 20px -18px #765477;
+}
+
+/* Fine paper texture */
+
+.book-page {
+
+    background-image:
+        var(--paper-grain, none),
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(150, 110, 145, 0.03)
+        );
+}
+
+.left-page {
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(130, 100, 120, 0.015) 4px
+        ),
+        linear-gradient(
+            to right,
+            #fff2e6 0%,
+            #fff2e6 78%,
+            #f4e0db 91%,
+            #d0b4c2 100%
+        );
+}
+
+.right-page {
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(130, 100, 120, 0.015) 4px
+        ),
+        linear-gradient(
+            to right,
+            #d0b4c2 0%,
+            #f4e0db 7%,
+            #fff2e6 22%,
+            #fff2e6 100%
+        );
+}
+
+/* ==========================================
+   CENTRAL BOOK SPINE
+========================================== */
+
+.open-book::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 0;
+    bottom: 0;
+
+    width: 24px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(100, 65, 100, 0.08) 35%,
+        rgba(82, 52, 85, 0.24) 49%,
+        rgba(82, 52, 85, 0.24) 51%,
+        rgba(100, 65, 100, 0.08) 65%,
+        transparent 100%
+    );
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   DOUBLE-SIDED 3D TURNING SHEET
+========================================== */
+
+.turning-sheet {
+
+    position: absolute;
+
+    left: 50%;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    transform-origin: left center;
+
+    transform-style: preserve-3d;
+
+    transform: rotateY(0deg);
+
+    z-index: 20;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+.turning-sheet.is-turning {
+    visibility: visible;
+}
+
+/* Front and reverse of a real sheet */
+
+.sheet-face {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    background: #fff2e6;
+
+    overflow: hidden;
+}
+
+.sheet-front {
+
+    transform: rotateY(0deg);
+
+    box-shadow:
+        5px 4px 15px rgba(70, 40, 85, 0.18);
+}
+
+.sheet-back {
+
+    transform: rotateY(180deg);
+
+    box-shadow:
+        -5px 4px 15px rgba(70, 40, 85, 0.18);
+}
+
+.sheet-face .book-page {
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+}
+
+/* Moving paper shadow */
+
+.sheet-face::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(91, 61, 100, 0.18),
+        transparent 35%,
+        transparent 75%,
+        rgba(91, 61, 100, 0.08)
+    );
+
+    pointer-events: none;
+}
+
+/* Forward page turn */
+
+.turning-sheet.flip-forward {
+
+    animation: realisticPageForward
+        0.95s cubic-bezier(0.45, 0.05, 0.35, 1)
+        forwards;
+}
+
+@keyframes realisticPageForward {
+
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    35% {
+        transform: rotateY(-60deg) skewY(-1deg);
+    }
+
+    55% {
+        transform: rotateY(-105deg) skewY(-2deg);
+    }
+
+    100% {
+        transform: rotateY(-180deg);
+    }
+}
+
+/* Backward page turn */
+
+.turning-sheet.flip-backward {
+
+    animation: realisticPageBackward
+        0.95s cubic-bezier(0.45, 0.05, 0.35, 1)
+        forwards;
+}
+
+@keyframes realisticPageBackward {
+
+    0% {
+        transform: rotateY(-180deg);
+    }
+
+    35% {
+        transform: rotateY(-120deg) skewY(-2deg);
+    }
+
+    65% {
+        transform: rotateY(-55deg) skewY(-1deg);
+    }
+
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+/* ==========================================
+   OPENING AND CLOSING ANIMATION
+========================================== */
+
+.open-book.book-opening .left-page {
+
+    transform-origin: right center;
+
+    animation: openLeftCover
+        0.9s cubic-bezier(0.2, 0.7, 0.3, 1)
+        both;
+}
+
+.open-book.book-opening .right-page {
+
+    transform-origin: left center;
+
+    animation: openRightCover
+        0.9s cubic-bezier(0.2, 0.7, 0.3, 1)
+        both;
+}
+
+@keyframes openLeftCover {
+
+    from {
+        transform: rotateY(75deg);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes openRightCover {
+
+    from {
+        transform: rotateY(-75deg);
+        opacity: 0.4;
+    }
+
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+/* Closing */
+
+.open-book.book-closing .left-page {
+
+    transform-origin: right center;
+
+    animation: openLeftCover
+        0.45s ease reverse both;
+}
+
+.open-book.book-closing .right-page {
+
+    transform-origin: left center;
+
+    animation: openRightCover
+        0.45s ease reverse both;
+}
+
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
+
+.book-navigation {
+
+    margin-top: 38px;
+}
+
+.book-navigation button {
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px solid
+        rgba(255, 242, 220, 0.6);
+
+    border-radius: 0;
+
+    padding: 7px 4px;
+
+    color: #fff2dc;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+
+    box-shadow: none;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+.book-navigation button:not(:disabled):hover {
+
+    background: transparent;
+
+    color: #ffffff;
+
+    text-shadow: 0 0 12px #ffe6cf;
+
+    transform: none;
+}
+
+.book-navigation button:disabled {
+
+    opacity: 0.3;
+
+    cursor: default;
+}
+
+#book-page-indicator {
+
+    color: #f3dfeb;
+
+    font-family: Georgia, serif;
+
+    letter-spacing: 2px;
+}
+
+/* Keep other album controls hidden */
+
+body:has(.photobook-overlay.open) .music-cd,
+body:has(.photobook-overlay.open) .back-button {
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    .book-container {
+        width: 88vw;
+    }
+
+    .book-page {
+
+        height: 62vh;
+
+        padding: 15px;
+
+        padding-bottom: 35px;
+    }
+
+    .book-hardcover {
+        inset: -5px -7px -20px;
+    }
+
+    .book-navigation {
+        margin-top: 30px;
+    }
+
+    .book-navigation button {
+        font-size: 13px;
+    }
+
+    #book-page-indicator {
+        font-size: 10px;
+    }
+
+    .open-book::after {
+        width: 14px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .turning-sheet.flip-forward,
+    .turning-sheet.flip-backward,
+    .open-book.book-opening .book-page,
+    .open-book.book-closing .book-page {
+
+        animation-duration: 0.01s;
+    }
+
+    .paper-stack,
+    .book-container {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   NATURAL PHOTOBOOK PAGE FLIPPING
+========================================== */
+
+.photobook-overlay {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(163, 137, 187, 0.7),
+        rgba(83, 64, 110, 0.85)
+    );
+
+    backdrop-filter: blur(6px);
+}
+
+.book-container {
+    width: min(84vw, 1160px);
+    perspective: none;
+}
+
+/* Disable the old page animation */
+
+.open-book {
+    perspective: none;
+    transform-style: flat;
+    padding: 0;
+    overflow: visible;
+}
+
+.open-book::after {
+    display: none;
+}
+
+.turning-sheet {
+    display: none !important;
+}
+
+/* New page-flip container */
+
+#natural-flipbook {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+/* Real paper appearance */
+
+#natural-flipbook .book-page {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    padding: clamp(20px, 2.5vw, 38px);
+    padding-bottom: 45px;
+
+    border: 1px solid #dfc9c7;
+
+    background-color: #fff2e6;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    animation: none !important;
+    transform: none;
+
+    box-shadow: none;
+}
+
+/* Left page */
+
+#natural-flipbook .left-page {
+    background: linear-gradient(
+        to right,
+        #f8e8da 0%,
+        #fff3e7 8%,
+        #fff3e7 78%,
+        #f3dfd9 94%,
+        #d3b8c5 100%
+    );
+
+    border-radius: 4px 0 0 4px;
+}
+
+/* Right page */
+
+#natural-flipbook .right-page {
+    background: linear-gradient(
+        to right,
+        #d3b8c5 0%,
+        #f3dfd9 6%,
+        #fff3e7 22%,
+        #fff3e7 95%,
+        #f8e8da 100%
+    );
+
+    border-radius: 0 4px 4px 0;
+}
+
+/* Scrollable content inside each page */
+
+.book-page-content {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #d5bdcf transparent;
+}
+
+.book-page-content::-webkit-scrollbar {
+    width: 3px;
+}
+
+.book-page-content::-webkit-scrollbar-thumb {
+    background: #d5bdcf;
+    border-radius: 4px;
+}
+
+/* Purple hardcover */
+
+.book-hardcover {
+    inset: -8px -10px -19px;
+
+    background: linear-gradient(
+        135deg,
+        #a58bc2,
+        #78629e 45%,
+        #66518c
+    );
+
+    border: 2px solid #66518c;
+
+    box-shadow:
+        inset 0 0 0 3px #bca0cf,
+        inset 0 0 0 5px #8066a3,
+        0 4px 0 #55416f,
+        0 20px 35px rgba(55, 35, 75, 0.25);
+}
+
+/* Fine stacked paper edges */
+
+.paper-stack {
+    background: repeating-linear-gradient(
+        to bottom,
+        #f9e8d8 0px,
+        #f9e8d8 1.5px,
+        #d1babd 1.5px,
+        #d1babd 2.5px
+    );
+
+    transition: bottom 0.65s ease;
+}
+
+/* PageFlip generated elements */
+
+#natural-flipbook .stf__parent {
+    margin: 0 auto;
+}
+
+#natural-flipbook .stf__block {
+    overflow: visible;
+}
+
+/* Keep images from being dragged */
+
+#natural-flipbook img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* Opening animation */
+
+.photobook-overlay.open .book-container {
+    animation: naturalBookEntrance 0.55s ease both;
+}
+
+@keyframes naturalBookEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Navigation */
+
+.book-navigation {
+    margin-top: 35px;
+}
+
+.book-navigation button {
+    transition: opacity 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .book-container {
+        width: 92vw;
+    }
+
+    #natural-flipbook .book-page {
+        padding: 12px;
+        padding-bottom: 30px;
+    }
+
+    #natural-flipbook .book-page h2 {
+        font-size: 20px;
+    }
+
+    #natural-flipbook .book-page p {
+        font-size: 12px;
+    }
+
+    .book-navigation {
+        margin-top: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .photobook-overlay.open .book-container {
+        animation: none;
+    }
+
+    .paper-stack {
+        transition: none;
+    }
+}
+/* Keep photobook pages stationary */
+
+#natural-flipbook,
+#natural-flipbook .book-page {
+    cursor: default;
+}
+
+#natural-flipbook a,
+#natural-flipbook button {
+    cursor: pointer;
+}
+
+.book-navigation button:not(:disabled) {
+    cursor: pointer;
+}

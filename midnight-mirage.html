@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Mirage | Leza's Records</title>
+    <link rel="stylesheet" href="midnight-mirage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400&display=swap"
+      rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- CINEMATIC INTRO -->
+
+    <div class="album-intro" id="album-intro">
+
+        <div class="intro-story">
+            <p>When the city falls asleep,</p>
+            <p>some minds are still awake.</p>
+            <p>For the thoughts we cannot put into words,</p>
+            <p>and the dreams we have yet to find.</p>
+        </div>
+
+        <div class="intro-title">
+            <span>W E L C O M E T O</span>
+            <h1>Midnight Mirage</h1>
+            <span>VOL. 01 — DIGITAL DESIGN</span>
+        </div>
+
+<button type="button" class="skip-intro" id="skip-intro">
+    <span>Skip Intro</span>
+    <span class="nav-arrow">→</span>
+</button>
+
+    </div>
+
+
+    <!-- ALBUM WORLD -->
+
+    <main class="album-world">
+
+        <a href="album.html" class="back-button">
+    <span class="nav-arrow">←</span>
+    <span>Back to Records</span>
+</a>
+
+        <!-- Photobook -->
+
+        <div class="album-item photobook" id="photobook">
+            <img src="assets/images/albums/midnight-mirage/photobook.png"
+                 alt="Photobook"
+                 draggable="false">
+        </div>
+
+        <!-- Lyrics Sheet -->
+
+        <div class="album-item lyrics" id="lyrics">
+            <img src="assets/images/albums/midnight-mirage/lyrics.png"
+                 alt="Lyrics Sheet"
+                 draggable="false">
+        </div>
+
+        <!-- Random Card -->
+
+        <div class="album-item random-card" id="random-card">
+            <img src="assets/images/albums/midnight-mirage/card-back.png"
+                 alt="Random Card"
+                 draggable="false">
+        </div>
+
+        <!-- Independent Music CD -->
+
+        <div class="music-cd" id="music-cd">
+
+            <button class="cd-button"
+                    id="cd-button"
+                    aria-label="Play music">
+
+                <img src="assets/images/albums/midnight-mirage/cd.png"
+                     alt="Midnight Mirage CD"
+                     class="spinning-cd"
+                     draggable="false">
+
+            </button>
+
+            <p class="music-status" id="music-status">
+                ▶ PLAY MUSIC
+            </p>
+
+            <audio id="album-music" loop preload="metadata">
+                <source src="assets/images/albums/midnight-mirage/music.mp3"
+                        type="audio/mpeg">
+            </audio>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         PHOTOBOOK OVERLAY
+    ========================== -->
+
+    <div class="photobook-overlay" id="photobook-overlay">
+
+        <button class="book-close"
+                id="book-close"
+                aria-label="Close photobook">
+            ×
+        </button>
+
+        <div class="book-container">
+
+            <div class="book-heading">
+                MIDNIGHT MIRAGE · VOL. 01
+            </div>
+
+            <div class="open-book" id="realistic-book">
+
+    <!-- Hardcover and stacked paper -->
+
+    <div class="book-hardcover" aria-hidden="true"></div>
+
+    <div class="paper-stack paper-stack-left"
+         aria-hidden="true"></div>
+
+    <div class="paper-stack paper-stack-right"
+         aria-hidden="true"></div>
+
+    <!-- Double-sided turning page -->
+
+    <div class="turning-sheet"
+         id="turning-sheet"
+         aria-hidden="true">
+
+        <div class="sheet-face sheet-front"
+             id="sheet-front"></div>
+
+        <div class="sheet-face sheet-back"
+             id="sheet-back"></div>
+
+    </div>
+
+
+                <!-- =========================
+                     SPREAD 1: PAGE 01 & 02
+                ========================== -->
+
+                <div class="book-spread active">
+
+                    <!-- Page 01 -->
+
+                    <article class="book-page left-page">
+
+                        <span class="page-category">
+                            PROJECT OVERVIEW
+                        </span>
+
+                        <h2>Midnight Mirage</h2>
+
+                        <img class="book-photo"
+                             src="assets/images/albums/midnight-mirage/photobook/home.png"
+                             alt="Midnight Mirage homepage">
+
+                        <p>
+                            Midnight Mirage is an interactive
+                            web experience designed for those
+                            who are still awake at night.
+                        </p>
+
+                        <p>
+                            Through a dreamy nighttime journey,
+                            the website creates a quiet space
+                            for reflection, imagination,
+                            and emotional expression.
+                        </p>
+
+                        <span class="page-number">01</span>
+
+                    </article>
+
+
+                    <!-- Page 02 -->
+
+                    <article class="book-page right-page">
+
+                        <span class="page-category">
+                            THE CONCEPT
+                        </span>
+
+                        <h2>Still Awake?</h2>
+
+                        <img class="book-photo"
+                             src="assets/images/albums/midnight-mirage/photobook/dream.png"
+                             alt="Still Awake selection page">
+
+                        <p>
+                            The journey offers two different
+                            paths: leaving a thought or
+                            exploring the night sky.
+                        </p>
+
+                        <p>
+                            Both experiences invite visitors
+                            to slow down and discover a sense
+                            of connection in the quiet hours
+                            of the night.
+                        </p>
+
+                        <span class="page-number">02</span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- =========================
+                     SPREAD 2: PAGE 03 & 04
+                ========================== -->
+
+                <div class="book-spread">
+
+                    <!-- Page 03 -->
+
+                    <article class="book-page left-page">
+
+                        <span class="page-category">
+                            INTERACTIVE EXPERIENCE
+                        </span>
+
+                        <h2>Dear Midnight...</h2>
+
+                        <img class="book-photo letter-photo"
+                             src="assets/images/albums/midnight-mirage/photobook/letter.png"
+                             alt="Interactive letter writing interface">
+
+                        <p>
+                            Visitors can write down thoughts
+                            that may be difficult to express
+                            during the day.
+                        </p>
+
+                        <p>
+                            They can choose to keep their
+                            letters private or share them
+                            anonymously with others.
+                        </p>
+
+                        <span class="page-number">03</span>
+
+                    </article>
+
+
+                    <!-- Page 04 -->
+
+                    <article class="book-page right-page">
+
+                        <span class="page-category">
+                            INTERACTIVE EXPERIENCE
+                        </span>
+
+                        <h2>The Night Sky</h2>
+
+                        <img class="book-photo small-photo"
+                             src="assets/images/albums/midnight-mirage/photobook/sky.png"
+                             alt="Interactive night sky">
+
+                        <img class="book-photo small-photo"
+                             src="assets/images/albums/midnight-mirage/photobook/sky.2.png"
+                             alt="Anonymous letters represented by stars">
+
+                        <p>
+                            Golden stars represent anonymously
+                            shared letters, while pink stars
+                            contain fictional sample letters.
+                            Each star holds a different story.
+                        </p>
+
+                        <span class="page-number">04</span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- =========================
+                     SPREAD 3: PAGE 05 & 06
+                ========================== -->
+
+                <div class="book-spread">
+
+                    <!-- Page 05: Design & Development -->
+
+                    <article class="book-page left-page development-page">
+
+                        <span class="page-category">
+                            DESIGN & DEVELOPMENT
+                        </span>
+
+                        <h2>Behind the Dream</h2>
+
+                        <!-- Color Palette -->
+
+                        <div class="book-palette">
+                            <span style="background:#21345b"></span>
+                            <span style="background:#458ce9"></span>
+                            <span style="background:#a499de"></span>
+                            <span style="background:#e8a9d2"></span>
+                            <span style="background:#ffe2a5"></span>
+                        </div>
+
+
+                        <!-- Visual Language -->
+
+                        <section class="design-section">
+
+                            <h3>01 / Visual Language</h3>
+
+                            <p>
+                                Inspired by nostalgic illustrations
+                                and dreamlike nighttime landscapes,
+                                I combined soft colors, glowing
+                                typography, and animated environments
+                                to create a comforting digital space.
+                            </p>
+
+                        </section>
+
+
+                        <!-- Interaction Design -->
+
+                        <section class="design-section">
+
+                            <h3>02 / Interaction Design</h3>
+
+                            <p>
+                                Rather than following a fixed
+                                narrative, visitors can choose
+                                their own emotional journey.
+                            </p>
+
+                            <div class="journey-map">
+
+                                <div class="journey-start">
+                                    Still Awake?
+                                </div>
+
+                                <div class="journey-connector"></div>
+
+                                <div class="journey-branches">
+
+                                    <div class="journey-option">
+
+                                        <strong>
+                                            Leave a Thought
+                                        </strong>
+
+                                        <span>
+                                            Write & Release
+                                        </span>
+
+                                    </div>
+
+                                    <div class="journey-option">
+
+                                        <strong>
+                                            Explore the Sky
+                                        </strong>
+
+                                        <span>
+                                            Read & Connect
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- Creative Development -->
+
+                        <section class="design-section">
+
+                            <h3>03 / Creative Development</h3>
+
+                            <div class="book-tools">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>p5.js</span>
+                            </div>
+
+                            <p>
+                                I used creative coding to build
+                                animated environments, interactive
+                                stars, and letter-writing experiences,
+                                transforming personal emotions into
+                                meaningful visual interactions.
+                            </p>
+
+                        </section>
+
+                        <span class="page-number">05</span>
+
+                    </article>
+
+
+                    <!-- Page 06: Explore the Project -->
+
+                    <article class="book-page right-page final-page">
+
+                        <span class="page-category">
+                            EXPLORE THE PROJECT
+                        </span>
+
+                        <div class="final-page-content">
+
+                            <span class="final-subtitle">
+                                ✦ ONE MORE JOURNEY ✦
+                            </span>
+
+                            <!-- Smaller Album Cover -->
+
+                            <img class="final-cover"
+                                 src="assets/images/albums/midnight-mirage.png"
+                                 alt="Midnight Mirage album cover">
+
+                            <h2 class="final-heading">
+                                Your next journey awaits.
+                            </h2>
+
+                            <p class="final-quote">
+                                You may never know who wrote
+                                these words, but somewhere,
+                                someone feels the same.
+                            </p>
+
+
+                            <!-- Click Instruction -->
+
+                            <div class="ticket-prompt">
+
+                                <span>READY TO EXPLORE?</span>
+
+                                <div class="ticket-down-arrow">
+                                    ↓
+                                </div>
+
+                            </div>
+
+
+                            <!-- Interactive Website Ticket -->
+
+                            <a class="dream-ticket"
+                               href="https://leza722.github.io/Future-telling-midnight-mirage/home.html"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Explore the Midnight Mirage website">
+
+                                <div class="ticket-main">
+
+                                    <span class="ticket-label">
+                                        YOUR TICKET TO MIDNIGHT
+                                    </span>
+
+                                    <h3>Enter the Dream World</h3>
+
+                                    <span class="ticket-destination">
+                                        CLICK TO VISIT THE LIVE WEBSITE
+                                    </span>
+
+                                </div>
+
+                                <div class="ticket-stub">
+
+                                    <span class="ticket-arrow">
+                                        ↗
+                                    </span>
+
+                                    <span>ADMIT ONE</span>
+
+                                </div>
+
+                            </a>
+
+                            <span class="ticket-hint">
+                                Opens the original interactive experience ↗
+                            </span>
+
+                        </div>
+
+                        <span class="page-number">06</span>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAGE CONTROLS -->
+
+            <div class="book-navigation">
+
+                <button id="book-prev">
+                    ← Previous
+                </button>
+
+                <span id="book-page-indicator">
+                    01 — 02 / 06
+                </span>
+
+                <button id="book-next">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+<!-- =========================
+     HANDWRITTEN LYRICS LETTER
+========================== -->
+
+<div class="lyrics-overlay" id="lyrics-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="letter-title"
+     aria-hidden="true">
+
+    <button class="lyrics-close"
+            id="lyrics-close"
+            aria-label="Close letter">
+        ×
+    </button>
+
+    <article class="lyrics-paper">
+
+        <!-- Hand-drawn moon -->
+
+        <svg class="letter-doodle"
+             viewBox="0 0 60 55"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             aria-hidden="true">
+
+            <path d="M31 5 C5 10 9 44 35 43
+                     C21 36 17 17 31 5Z"/>
+
+            <path d="M46 10 L46 22
+                     M40 16 L52 16"/>
+
+            <path d="M49 34 L49 41
+                     M46 37 L52 37"/>
+
+        </svg>
+
+        <h2 class="letter-greeting" id="letter-title">
+            Dear Listener,
+        </h2>
+
+        <div class="letter-body">
+
+            <p>
+                Midnight Mirage is the first complete interactive
+                website I have designed and developed. Although
+                the process was sometimes complicated, I genuinely
+                enjoyed watching an idea slowly become something real.
+                This experience taught me that even a seemingly
+                difficult idea can become possible if we simply
+                begin and take it one step at a time.
+            </p>
+
+            <p>
+                The original intention behind this project was to
+                create a comforting space for people who struggle
+                with insomnia, have difficulty falling asleep,
+                or find themselves overwhelmed by thoughts at night.
+                I wanted to give them a quiet little world where
+                they could express their unspoken feelings,
+                explore freely, and find a sense of comfort
+                and connection.
+            </p>
+
+            <p>
+                The concept and visual language were inspired by
+                RIIZE, one of my favorite music groups,
+                particularly their songs
+                <em>Insomnia</em> and <em>Midnight Mirage</em>.
+                I brought together their emotions, visual aesthetics,
+                and dreamlike atmosphere, reimagining them
+                through my own interactive experience.
+            </p>
+
+            <p>
+                This journey also helped me discover how web design
+                can become a meaningful way to express ideas and
+                connect with others. I hope to carry this ability
+                into my future creative work. Although Midnight
+                Mirage is far from perfect, I hope to continue
+                improving it.
+            </p>
+
+            <p class="letter-closing">
+                And if you ever find yourself awake in the middle
+                of the night, I hope this little world can be
+                a place for you to rest your thoughts.
+            </p>
+
+        </div>
+
+        <div class="letter-signature">
+
+            <span>With love,</span>
+
+            <strong>Leza ♡</strong>
+
+        </div>
+
+    </article>
+
+</div>
+
+<!-- =========================
+     RANDOM PHOTOCARD OVERLAY
+========================== -->
+
+<div class="card-overlay" id="card-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Midnight Mirage photocard"
+     aria-hidden="true">
+
+    <button class="card-close"
+            id="card-close"
+            aria-label="Close photocard">
+        ×
+    </button>
+
+    <div class="card-reveal-container">
+
+        <h2 class="card-reveal-title" id="card-reveal-title">
+            A little surprise awaits...
+        </h2>
+
+        <!-- Flipping Card -->
+
+        <div class="flip-card" id="flip-card">
+
+            <div class="flip-card-inner">
+
+                <!-- Card Back -->
+
+                <div class="flip-card-back">
+
+                    <img
+                        src="assets/images/albums/midnight-mirage/card-back.png"
+                        alt="Mystery photocard">
+
+                </div>
+
+                <!-- Card Front -->
+
+                <div class="flip-card-front">
+
+                    <img
+                        src="assets/images/albums/midnight-mirage/card-front.png"
+                        alt="Midnight Mirage visual inspiration">
+
+                    <div class="photocard-caption">
+
+                        <div class="photocard-description">
+
+                            <h3>Midnight Mirage</h3>
+
+                            <p>The inspiration behind the dream.</p>
+
+                        </div>
+
+                        <span class="photocard-number">
+                            No. 001 ♡
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Collection Button -->
+
+        <div class="card-actions" id="card-actions">
+
+            <button class="collect-button"
+                    id="collect-button">
+
+                ♡ Add to My Collection
+
+            </button>
+
+            <p class="collection-message"
+               id="collection-message">
+
+                A little piece of the dream to keep.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+
+<script src="midnight-mirage.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,2408 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #30241e;
+    font-family: Arial, sans-serif;
+}
+
+.artist-room {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* 整个工作台场景 */
+
+.desk-world {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: min(100vw, 177.78dvh);
+    aspect-ratio: 16 / 9;
+
+    transform: translate(-50%, -50%);
+
+    transition: transform 1s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desk-background {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* 返回按钮 */
+
+.back-button {
+    position: absolute;
+    top: 3%;
+    left: 2.5%;
+
+    padding: 12px 20px;
+
+    background: #f6d17c;
+    color: #30241e;
+
+    border: 3px solid #30241e;
+    border-radius: 5px;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    text-decoration: none;
+
+    box-shadow: 4px 4px 0 #30241e;
+
+    z-index: 1000;
+
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+    background: #ffe5a5;
+    box-shadow: 0 0 18px #ffce70;
+}
+/* =========================
+   Retro Computer
+========================= */
+
+.desk-computer {
+    position: absolute;
+
+    width: 32%;
+    left: 34%;
+    top: 17%;
+
+    cursor: pointer;
+
+    filter: drop-shadow(8px 12px 5px #38201566);
+
+    transition: filter 0.3s ease;
+}
+
+.computer-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+.desk-computer:hover {
+    filter: drop-shadow(0 0 12px #ffd88a88);
+}
+
+/* 电脑屏幕 */
+
+.computer-screen {
+    position: absolute;
+
+    left: 26%;
+    top: 19%;
+    width: 48%;
+    height: 36%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8%;
+
+    border: none;
+    background: transparent;
+
+    color: #e8e7ae;
+    font-family: "Courier New", monospace;
+
+    cursor: pointer;
+
+    text-shadow: 0 0 6px #b5e99b88;
+}
+
+.screen-title {
+    font-size: clamp(8px, 1.15vw, 22px);
+    font-weight: bold;
+}
+
+.screen-subtitle {
+    font-size: clamp(7px, 0.9vw, 17px);
+}
+
+.screen-hint {
+    font-size: clamp(6px, 0.7vw, 14px);
+    animation: screenBlink 1.5s infinite;
+}
+
+@keyframes screenBlink {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+/* Computer dragging */
+
+.desk-computer {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.desk-computer.dragging {
+    cursor: grabbing;
+    z-index: 100;
+    transition: none;
+    filter: drop-shadow(10px 16px 8px #38201588);
+}
+
+.desk-computer.dragging .computer-screen {
+    cursor: grabbing;
+}
+
+.computer-image {
+    -webkit-user-drag: none;
+}
+/* Business Card Holder */
+
+.desk-business-card {
+    position: absolute;
+    width: 29%;
+    left: 12%;
+    top: 48%;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    container-type: inline-size;
+
+    filter: drop-shadow(5px 9px 5px #38201566);
+    transition: filter 0.3s ease;
+}
+
+.business-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* 名片上的内容 */
+
+.business-card-content {
+    position: absolute;
+    left: 25%;
+    top: 24%;
+    width: 50%;
+    height: 33%;
+
+    display: flex;
+    align-items: center;
+    gap: 6%;
+
+    background: transparent;
+    border: none;
+    text-align: left;
+    color: #493022;
+    cursor: pointer;
+}
+
+.artist-portrait {
+    width: 34%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 2px solid #493022;
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.artist-info {
+    flex: 1;
+    min-width: 0;
+    font-family: "Courier New", monospace;
+}
+
+.artist-info h2 {
+    font-size: 7cqw;
+    margin-bottom: 4%;
+    font-weight: 900;
+}
+
+.artist-info p {
+    font-size: 2.8cqw;
+    line-height: 1.4;
+    font-weight: bold;
+}
+
+.artist-info span {
+    display: block;
+    margin-top: 8%;
+    font-size: 2.5cqw;
+    color: #a74630;
+}
+
+/* 底座铭牌 */
+
+.card-nameplate {
+    position: absolute;
+    left: 35%;
+    top: 71%;
+    width: 30%;
+    height: 9%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Caveat", cursive;
+    font-size: 7cqw;
+    font-weight: 700;
+    color: #493022;
+
+    pointer-events: none;
+}
+
+.desk-business-card:hover {
+    filter: drop-shadow(0 0 9px #ffcf7c88);
+}
+
+.desk-business-card.dragging {
+    cursor: grabbing;
+    z-index: 100;
+    transition: none;
+}
+.desk-computer,
+.desk-business-card {
+    filter: none;
+    isolation: isolate;
+}
+
+/* 紧贴桌面的接触阴影 */
+
+.desk-computer::before,
+.desk-business-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background: rgba(53, 28, 15, 0.65);
+    border-radius: 50%;
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.desk-computer::before {
+    left: 10%;
+    width: 80%;
+    bottom: 9%;
+    height: 5%;
+}
+
+.desk-business-card::before {
+    left: 12%;
+    width: 76%;
+    bottom: 12%;
+    height: 5%;
+}
+
+/* 悬停时保留落地阴影 */
+
+.desk-computer:hover,
+.desk-business-card:hover {
+    filter: brightness(1.04);
+}
+
+.desk-computer.dragging,
+.desk-business-card.dragging {
+    filter: brightness(1.04);
+}
+/* =========================
+   Enlarged Business Card
+========================= */
+
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(28, 17, 12, 0.65);
+    backdrop-filter: blur(4px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+}
+
+.profile-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 名片主体 */
+
+.profile-card {
+    position: relative;
+
+    width: min(82vw, 850px);
+    padding: 5% 4%;
+
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    align-items: center;
+    gap: 6%;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 20%,
+            #ffebc7,
+            transparent 65%
+        ),
+        #f2d3a1;
+
+    border: 5px solid #543323;
+    border-radius: 18px;
+
+    color: #493022;
+
+    box-shadow:
+        0 18px 45px #1c100c88,
+        inset 0 0 25px #a96c3222;
+
+    transform-origin: center;
+}
+
+/* 复古内边框 */
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 2px solid #ad6544;
+    border-radius: 9px;
+
+    pointer-events: none;
+}
+
+/* 左侧照片 */
+
+.profile-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+
+    padding: 6px;
+    background: #ffe4b5;
+
+    border: 3px solid #543323;
+    border-radius: 9px;
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* 右侧个人信息 */
+
+.profile-details {
+    min-width: 0;
+    font-family: "Courier New", monospace;
+}
+
+.profile-details h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.profile-divider {
+    height: 2px;
+    background: #ad6544;
+    margin: 15px 0;
+}
+
+.profile-field {
+    margin-bottom: 18px;
+}
+
+.profile-field small {
+    display: block;
+
+    color: #a65b39;
+    font-size: clamp(10px, 1vw, 13px);
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 6px;
+}
+
+.profile-field p {
+    font-size: clamp(13px, 1.6vw, 20px);
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+/* 联系方式 */
+
+.profile-contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 12px 0;
+
+    color: #493022;
+    font-size: clamp(12px, 1.5vw, 19px);
+    font-weight: bold;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+.profile-contact span {
+    color: #a65b39;
+    font-size: 24px;
+}
+
+.profile-contact:hover {
+    color: #c04e2e;
+    text-decoration: underline;
+}
+
+/* 关闭按钮 */
+
+.profile-close {
+    position: absolute;
+    right: -18px;
+    top: -18px;
+
+    width: 48px;
+    height: 48px;
+
+    background: #f6d9a6;
+    color: #493022;
+
+    border: 3px solid #493022;
+    border-radius: 50%;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 10;
+
+    transition: transform 0.2s ease;
+}
+
+.profile-close:hover {
+    transform: rotate(90deg);
+    background: #ffebc7;
+}
+
+/* 小屏幕适配 */
+
+@media (max-width: 600px) {
+
+    .profile-card {
+        width: 88vw;
+        padding: 28px 20px;
+        gap: 5%;
+    }
+
+    .profile-field {
+        margin-bottom: 10px;
+    }
+
+    .profile-divider {
+        margin: 10px 0;
+    }
+
+    .profile-contact {
+        gap: 5px;
+        font-size: 11px;
+    }
+
+}
+.artist-portrait,
+.profile-photo img {
+    object-fit: cover;
+    object-position: 50% 85%;
+}
+/* =========================
+   Profile Card Typography
+========================= */
+
+.profile-card {
+    box-sizing: border-box;
+    width: min(88vw, 950px);
+    padding: 45px 40px;
+    grid-template-columns: 35% 1fr;
+    gap: 5%;
+}
+
+/* 个人照片 */
+
+.profile-photo {
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    padding: 5px;
+    overflow: hidden;
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 85%;
+}
+
+/* 整体字体 */
+
+.profile-details {
+    font-family: "DM Sans", sans-serif;
+}
+
+/* 姓名 */
+
+.profile-details h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin: 0 0 20px;
+    color: #493022;
+}
+
+/* University 和 Major 小标题 */
+
+.profile-field small {
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(12px, 1.3vw, 16px);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 7px;
+    color: #a65b39;
+}
+
+/* 学校和专业 */
+
+.profile-field p {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(17px, 2.2vw, 27px);
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.profile-field {
+    margin-bottom: 20px;
+}
+
+/* Computer Science Track */
+
+.profile-field p + p {
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(14px, 1.7vw, 21px);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* 联系方式 */
+
+.profile-contact {
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(14px, 1.9vw, 23px);
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 14px 0;
+    gap: 12px;
+}
+
+.profile-contact span {
+    font-size: 26px;
+}
+
+.profile-divider {
+    margin: 18px 0;
+    height: 2px;
+}
+
+/* 关闭按钮 */
+
+.profile-close:focus-visible {
+    outline: 2px solid #a65b39;
+    outline-offset: 4px;
+}
+
+/* 小屏幕适配 */
+
+@media (max-width: 600px) {
+    .profile-card {
+        width: 90vw;
+        padding: 25px 20px;
+        gap: 5%;
+    }
+
+    .profile-details h1 {
+        font-size: 38px;
+    }
+
+    .profile-field p {
+        font-size: 16px;
+    }
+
+    .profile-field p + p {
+        font-size: 13px;
+    }
+
+    .profile-contact {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .profile-field {
+        margin-bottom: 12px;
+    }
+}
+.profile-details h1 {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.profile-details .real-name {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: clamp(16px, 2.3vw, 30px);
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 0;
+    color: #795039;
+}
+.desk-business-card {
+    width: 23%;
+}
+/* =========================
+   Behind the Records
+========================= */
+
+.desk-statement {
+    position: absolute;
+    width: 19%;
+    left: 76%;
+    top: 62%;
+
+    container-type: inline-size;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    filter: drop-shadow(1px 3px 2px #38201555);
+    transition: filter 0.3s ease;
+}
+
+.statement-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* 纸张上的文字 */
+
+.statement-preview {
+    position: absolute;
+    left: 28%;
+    top: 24%;
+    width: 52%;
+    height: 55%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8%;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    color: #593b29;
+    text-align: center;
+
+    transform: skewX(-15deg) rotate(5deg);
+    cursor: pointer;
+}
+
+.statement-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 8cqw;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.statement-subtitle {
+    font-family: "Caveat", cursive;
+    font-size: 5cqw;
+    line-height: 1.2;
+}
+
+.statement-hint {
+    font-family: "Caveat", cursive;
+    font-size: 4.5cqw;
+    color: #a65b39;
+}
+
+.desk-statement:hover {
+    filter: brightness(1.06)
+        drop-shadow(1px 3px 2px #38201555);
+}
+
+.desk-statement.dragging {
+    cursor: grabbing;
+    z-index: 100;
+    transition: none;
+}
+.desk-statement {
+    width: 27%;
+    left: 69%;
+    top: 51%;
+}
+.statement-preview {
+    left: 24%;
+    top: 23%;
+    width: 51%;
+    height: 53%;
+    outline: none;
+}
+
+
+/* =========================
+   Artist Statement Overlay
+========================= */
+
+.statement-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(30, 19, 12, 0.65);
+    backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+.statement-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* 放大后的纸张 */
+
+.statement-paper {
+    position: relative;
+    box-sizing: border-box;
+
+    width: min(82vw, 780px);
+    height: min(86dvh, 1000px);
+
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            #fff0d3,
+            transparent 70%
+        ),
+        linear-gradient(
+            135deg,
+            #f7dfb7,
+            #efd0a0
+        );
+
+    border: 3px solid #795039;
+    border-radius: 5px;
+
+    box-shadow:
+        0 15px 45px #21120888,
+        inset 0 0 45px #a66b3422;
+
+    color: #593b29;
+    transform-origin: center;
+}
+
+
+/* 复古内边框 */
+
+.statement-paper::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+
+    border: 3px double #ae7951;
+
+    pointer-events: none;
+}
+
+
+/* 正文滚动区域 */
+
+.statement-reading {
+    position: relative;
+    box-sizing: border-box;
+
+    height: calc(100% - 40px);
+    margin: 20px;
+
+    padding: 30px 40px;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #ad7952 transparent;
+}
+
+
+/* 标题 */
+
+.statement-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.statement-header h1 {
+    font-family: "Fraunces", Georgia, serif;
+
+    font-size: clamp(30px, 4.5vw, 54px);
+    font-weight: 900;
+    font-style: italic;
+
+    line-height: 1.15;
+    color: #593b29;
+
+    margin: 0 0 12px;
+}
+
+.statement-tagline {
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(20px, 2.5vw, 30px);
+    color: #a65b39;
+
+    margin: 0;
+}
+
+
+/* 分隔线 */
+
+.statement-divider {
+    width: 65%;
+    height: 1px;
+
+    background: #b07a50;
+    margin: 25px auto 35px;
+}
+
+
+/* 正文 */
+
+.statement-section {
+    margin-bottom: 30px;
+}
+
+.statement-section h2 {
+    font-family: "Fraunces", Georgia, serif;
+
+    font-size: clamp(22px, 2.7vw, 30px);
+    font-weight: 700;
+
+    color: #995235;
+
+    margin: 0 0 18px;
+}
+
+.statement-section p {
+    font-family: "DM Sans", sans-serif;
+
+    font-size: clamp(15px, 1.5vw, 19px);
+    font-weight: 400;
+
+    line-height: 1.85;
+
+    margin: 0 0 18px;
+}
+
+
+/* 签名 */
+
+.statement-signature {
+    text-align: right;
+    padding: 5px 10px 20px;
+
+    font-family: "Caveat", cursive;
+    color: #995235;
+}
+
+.statement-signature p {
+    font-size: 26px;
+    margin: 0;
+}
+
+.statement-signature strong {
+    font-size: 44px;
+    font-weight: 700;
+}
+
+
+/* 关闭按钮 */
+
+.statement-close {
+    position: absolute;
+    top: -17px;
+    right: -17px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f6d9a6;
+    color: #593b29;
+
+    border: 3px solid #593b29;
+    border-radius: 50%;
+
+    font-size: 30px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 10;
+
+    transition: transform 0.25s ease;
+}
+
+.statement-close:hover {
+    transform: rotate(90deg);
+    background: #ffebc7;
+}
+
+
+/* 拿起纸张时隐藏桌面上的原件 */
+
+.desk-statement.lifted {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* 手机适配 */
+
+@media (max-width: 600px) {
+
+    .statement-paper {
+        width: 88vw;
+        height: 85dvh;
+    }
+
+    .statement-reading {
+        padding: 18px 12px;
+    }
+
+    .statement-section p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+}
+.statement-preview,
+.statement-preview:focus,
+.statement-preview:focus-visible,
+.statement-preview:active {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+/* =========================
+   LEZA OS
+========================= */
+
+.computer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(30, 20, 13, 0.75);
+    backdrop-filter: blur(6px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease;
+}
+
+.computer-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* Enlarged Computer */
+
+.computer-zoom {
+    position: relative;
+
+    width: min(86vw, 85dvh, 950px);
+
+    container-type: inline-size;
+
+    transform-origin: center;
+}
+
+.zoom-computer-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+
+/* CRT Screen */
+
+.os-screen {
+    position: absolute;
+
+    left: 25%;
+    top: 10%;
+    width: 65%;
+    height: 50%;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border-radius: 9%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #304b39,
+        #172c23
+    );
+
+    color: #e5e3b0;
+    font-family: "Courier New", monospace;
+
+    box-shadow:
+        inset 0 0 25px #0009;
+
+    padding: 2.5cqw;
+}
+
+
+/* CRT Scan Lines */
+
+.os-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.07) 4px
+    );
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+
+/* Boot Animation */
+
+.os-boot {
+    font-size: 2cqw;
+    line-height: 1.8;
+
+    text-shadow: 0 0 7px #d9e7a955;
+}
+
+#boot-text {
+    white-space: pre-line;
+}
+
+.boot-cursor {
+    animation: osBlink 0.8s infinite;
+}
+
+@keyframes osBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* Main Desktop */
+
+.os-desktop {
+    display: none;
+
+    height: 100%;
+
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.os-desktop.ready {
+    display: flex;
+    animation: osAppear 0.6s ease;
+}
+
+@keyframes osAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Header */
+
+.os-header {
+    display: flex;
+    justify-content: space-between;
+
+    padding-bottom: 1.2cqw;
+
+    border-bottom: 1px solid #879b73;
+
+    font-size: 1.4cqw;
+    font-weight: bold;
+}
+
+
+/* Welcome */
+
+.os-welcome {
+    text-align: center;
+}
+
+.os-welcome h2 {
+    font-size: 2.8cqw;
+    margin: 0 0 0.8cqw;
+
+    text-shadow: 0 0 8px #e5e3b055;
+}
+
+.os-welcome p {
+    font-size: 1.4cqw;
+    margin: 0;
+    color: #bdc9a3;
+}
+
+
+/* Application Icons */
+
+.os-apps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2cqw;
+}
+
+.os-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5cqw;
+    padding: 1cqw;
+
+    background: #ffffff06;
+    border: 1px solid #879b7355;
+    border-radius: 4px;
+
+    color: #e5e3b0;
+
+    font-family: "Courier New", monospace;
+    font-size: 1.7cqw;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.os-app-icon {
+    font-size: 3.8cqw;
+    line-height: 1;
+}
+
+.os-app:hover {
+    background: #b9d39922;
+    border-color: #dce8b4;
+
+    box-shadow: 0 0 12px #dce8b433;
+
+    transform: translateY(-2px);
+}
+
+
+/* Footer */
+
+.os-footer {
+    border-top: 1px solid #879b73;
+
+    padding-top: 1cqw;
+
+    font-size: 1.3cqw;
+    color: #b6c89c;
+}
+
+
+/* Close Button */
+
+.computer-close {
+    position: absolute;
+
+    top: 4%;
+    right: 4%;
+
+    width: 52px;
+    height: 52px;
+
+    border: 3px solid #593b29;
+    border-radius: 50%;
+
+    background: #f6d9a6;
+    color: #593b29;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 10;
+
+    transition: transform 0.25s ease;
+}
+
+.computer-close:hover {
+    transform: rotate(90deg);
+    background: #ffebc7;
+}
+
+
+/* Hide Original Computer While Enlarged */
+
+.desk-computer.os-lifted {
+    opacity: 0;
+    pointer-events: none;
+}
+/* =========================
+   Monitor Only Zoom
+========================= */
+
+.computer-zoom {
+    width: min(88vw, 118dvh, 1200px);
+
+    aspect-ratio: 1.65 / 1;
+
+    overflow: hidden;
+
+    position: relative;
+
+    container-type: inline-size;
+}
+
+/* 保留原来的电脑素材，只显示上半部分 */
+
+.zoom-computer-image {
+    position: absolute;
+
+    width: 100%;
+    height: auto;
+
+    left: 0;
+    top: -6%;
+
+    pointer-events: none;
+}
+
+/* 调整绿色屏幕的位置 */
+
+.os-screen {
+    left: 21%;
+    top: 16%;
+    width: 58%;
+    height: 74%;
+
+    border-radius: 9%;
+
+    padding: 2.5cqw;
+}
+
+/* 放大界面内部文字 */
+
+.os-header {
+    font-size: 1.5cqw;
+}
+
+.os-welcome h2 {
+    font-size: 3.2cqw;
+}
+
+.os-welcome p {
+    font-size: 1.6cqw;
+}
+
+.os-apps {
+    gap: 1.4cqw;
+}
+
+.os-app {
+    padding: 1.3cqw;
+    font-size: 1.9cqw;
+}
+
+.os-app-icon {
+    font-size: 4.2cqw;
+}
+
+.os-footer {
+    font-size: 1.4cqw;
+}
+/* =========================
+   Refined CRT Monitor
+========================= */
+
+.computer-zoom {
+    position: relative;
+
+    width: min(82vw, 120dvh, 1100px);
+    aspect-ratio: 1.55 / 1;
+
+    box-sizing: border-box;
+    container-type: inline-size;
+
+    overflow: hidden;
+
+    /* 复古电脑外壳 */
+    background: linear-gradient(
+        145deg,
+        #f4d39d 0%,
+        #e9b97d 55%,
+        #d6a16a 100%
+    );
+
+    border: 4px solid #39271e;
+    border-radius: 4%;
+
+    box-shadow:
+        inset 0 0 0 3px #f9deb0,
+        inset 0 0 0 6px #b48150,
+        0 8px 0 #563a28,
+        0 25px 60px rgba(0, 0, 0, 0.45);
+}
+
+
+/* 不再显示原来的电脑图片 */
+
+.zoom-computer-image {
+    display: none;
+}
+
+
+/* 绿色显示屏 */
+
+.os-screen {
+    position: absolute;
+
+    left: 3%;
+    top: 4%;
+    width: 94%;
+    height: 88%;
+
+    box-sizing: border-box;
+
+    border: 5px solid #3b2b21;
+    border-radius: 3.5%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #304b39,
+        #172c23
+    );
+
+    padding: 3cqw;
+
+    box-shadow:
+        inset 0 0 35px #0009,
+        0 0 0 2px #a77648;
+}
+
+
+/* 底部复古彩虹标志 */
+
+.computer-zoom::before {
+    content: "";
+
+    position: absolute;
+    right: 5%;
+    bottom: 2.4%;
+
+    width: 5%;
+    height: 2%;
+
+    border: 2px solid #493324;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        to bottom,
+        #e34b32 0% 20%,
+        #f4a336 20% 40%,
+        #e8ce45 40% 60%,
+        #7da65a 60% 80%,
+        #4294ad 80% 100%
+    );
+}
+
+
+/* 小型电源指示灯 */
+
+.computer-zoom::after {
+    content: "";
+
+    position: absolute;
+    right: 3%;
+    bottom: 2.8%;
+
+    width: 0.8cqw;
+    height: 0.8cqw;
+
+    border-radius: 50%;
+    background: #8da65b;
+
+    box-shadow:
+        0 0 6px #8da65b,
+        0 0 0 1px #493324;
+}
+
+
+/* 内部文字和文件夹 */
+
+.os-header {
+    font-size: 1.5cqw;
+}
+
+.os-welcome h2 {
+    font-size: 3.2cqw;
+}
+
+.os-welcome p {
+    font-size: 1.6cqw;
+}
+
+.os-apps {
+    gap: 1.5cqw;
+}
+
+.os-app {
+    padding: 1.6cqw;
+    font-size: 1.9cqw;
+}
+
+.os-app-icon {
+    font-size: 4cqw;
+}
+
+.os-footer {
+    font-size: 1.4cqw;
+}
+/* =========================
+   LEZA OS APPLICATION WINDOW
+========================= */
+
+.os-window {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    color: #e5e3b0;
+    font-family: "Courier New", monospace;
+}
+
+.os-window.active {
+    display: flex;
+    animation: windowAppear 0.3s ease;
+}
+
+.os-desktop.app-open {
+    display: none;
+}
+
+@keyframes windowAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* Window Header */
+
+.os-window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 1.3cqw;
+
+    border-bottom: 1px solid #879b73;
+
+    font-size: 2cqw;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+}
+
+.os-window-close {
+    background: transparent;
+    border: 1px solid #879b73;
+
+    color: #e5e3b0;
+
+    width: 3.2cqw;
+    height: 3.2cqw;
+
+    font-size: 2.5cqw;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.os-window-close:hover {
+    background: #e5e3b0;
+    color: #20382b;
+}
+
+
+/* Window Content */
+
+.os-window-content {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    padding: 1.8cqw 0;
+
+    scrollbar-width: thin;
+    scrollbar-color: #879b73 #20382b;
+}
+
+
+/* Skills Introduction */
+
+.skills-intro {
+    margin: 0 0 1.8cqw;
+
+    font-size: 1.5cqw;
+    line-height: 1.6;
+
+    color: #b9c9a3;
+}
+
+
+/* Skills Grid */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4cqw;
+}
+
+.skill-panel {
+    padding: 1.6cqw;
+
+    border: 1px solid #879b7377;
+    border-radius: 5px;
+
+    background: rgba(185, 211, 153, 0.04);
+
+    transition: 0.25s ease;
+}
+
+.skill-panel:hover {
+    background: rgba(185, 211, 153, 0.1);
+    border-color: #dce8b4;
+
+    box-shadow: 0 0 12px #dce8b422;
+}
+
+.skill-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 1cqw;
+
+    margin: 0 0 1.2cqw;
+
+    font-size: 1.7cqw;
+    color: #e5e3b0;
+}
+
+.skill-symbol {
+    font-size: 2.3cqw;
+}
+
+.skill-panel ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.skill-panel li {
+    font-size: 1.5cqw;
+    line-height: 1.9;
+
+    color: #c1cfa7;
+}
+
+.skill-panel li::before {
+    content: "› ";
+    color: #e5e3b0;
+}
+
+
+/* Window Footer */
+
+.os-window-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 1.2cqw;
+
+    border-top: 1px solid #879b73;
+
+    font-size: 1.2cqw;
+    color: #b9c9a3;
+}
+
+#os-back-desktop {
+    background: transparent;
+    border: none;
+
+    padding: 0.5cqw 0;
+
+    font-family: inherit;
+    font-size: 1.4cqw;
+    font-weight: bold;
+
+    color: #e5e3b0;
+    cursor: pointer;
+}
+
+#os-back-desktop:hover {
+    text-shadow: 0 0 8px #e5e3b0;
+}
+/* =========================
+   LEZA OS - MY RESUME
+========================= */
+
+.resume-container {
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    padding: 1.5cqw;
+
+    text-align: center;
+}
+
+
+/* PDF File Icon */
+
+.resume-file-icon {
+    width: 10cqw;
+    margin-bottom: 1.5cqw;
+
+    filter: drop-shadow(0 0 12px #dce8b433);
+
+    animation: resumeFloat 3s ease-in-out infinite;
+}
+
+.resume-file-icon svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes resumeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* File Information */
+
+.resume-filename {
+    margin: 0 0 1cqw;
+
+    color: #e5e3b0;
+    font-size: 2.6cqw;
+
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 0 8px #e5e3b044;
+}
+
+.resume-description {
+    margin: 0;
+
+    font-size: 1.6cqw;
+    color: #b9c9a3;
+}
+
+.resume-status {
+    margin: 1.5cqw 0 2.5cqw;
+
+    font-size: 1.2cqw;
+    letter-spacing: 0.08em;
+
+    color: #a8c48e;
+}
+
+
+/* Resume Buttons */
+
+.resume-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 1.5cqw;
+}
+
+.resume-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1.4cqw 2.5cqw;
+
+    border: 1px solid #879b73;
+    border-radius: 4px;
+
+    background: #b9d3990d;
+
+    color: #e5e3b0;
+    font-family: "Courier New", monospace;
+    font-size: 1.6cqw;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.resume-button:hover {
+    background: #e5e3b0;
+    color: #20382b;
+
+    box-shadow: 0 0 15px #e5e3b055;
+
+    transform: translateY(-3px);
+}
+
+.resume-button:active {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resume-file-icon {
+        animation: none;
+    }
+}
+/* =========================
+   LEZA OS - EXPERIENCES
+========================= */
+
+.experience-directory {
+    margin-bottom: 1.8cqw;
+}
+
+.experience-directory p {
+    margin: 0 0 0.6cqw;
+    font-size: 1.7cqw;
+    color: #e5e3b0;
+}
+
+.experience-directory small {
+    font-size: 1.15cqw;
+    letter-spacing: 0.08em;
+    color: #a7bd8f;
+}
+
+
+/* File List */
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2cqw;
+}
+
+.experience-file {
+    border: 1px solid #879b7377;
+    border-radius: 4px;
+    background: #b9d39908;
+    overflow: hidden;
+
+    transition: 0.25s ease;
+}
+
+.experience-file:hover {
+    border-color: #dce8b4;
+    background: #b9d39912;
+}
+
+.experience-file[open] {
+    border-color: #b9d399;
+    background: #b9d39912;
+
+    box-shadow: 0 0 12px #dce8b41a;
+}
+
+
+/* Clickable File Header */
+
+.experience-file summary {
+    display: flex;
+    align-items: center;
+    gap: 1.5cqw;
+
+    padding: 1.4cqw 1.6cqw;
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.experience-file summary::-webkit-details-marker {
+    display: none;
+}
+
+.experience-icon {
+    font-size: 3.4cqw;
+    line-height: 1;
+}
+
+.experience-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.experience-heading h3 {
+    margin: 0 0 0.4cqw;
+    font-size: 1.9cqw;
+    color: #e5e3b0;
+}
+
+.experience-heading p {
+    margin: 0;
+    font-size: 1.3cqw;
+    color: #b9c9a3;
+}
+
+.experience-arrow {
+    font-size: 3cqw;
+    color: #e5e3b0;
+
+    transition: transform 0.25s ease;
+}
+
+.experience-file[open] .experience-arrow {
+    transform: rotate(90deg);
+}
+
+
+/* Expanded Content */
+
+.experience-description {
+    margin: 0 1.6cqw;
+    padding: 1.5cqw 0 1.8cqw;
+
+    border-top: 1px solid #879b7355;
+
+    animation: experienceAppear 0.3s ease;
+}
+
+@keyframes experienceAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.experience-date {
+    display: block;
+
+    margin-bottom: 1cqw;
+
+    font-size: 1.2cqw;
+    letter-spacing: 0.08em;
+    color: #a7bd8f;
+}
+
+.experience-description h4 {
+    margin: 0.8cqw 0;
+    font-size: 1.7cqw;
+    color: #e5e3b0;
+}
+
+.experience-description p {
+    margin: 0 0 1.5cqw;
+
+    font-size: 1.5cqw;
+    line-height: 1.7;
+    color: #d3dcb9;
+}
+
+
+/* Skill Tags */
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7cqw;
+}
+
+.experience-tags span {
+    padding: 0.5cqw 0.9cqw;
+
+    border: 1px solid #879b7355;
+    border-radius: 3px;
+
+    background: #b9d3990d;
+
+    font-size: 1.1cqw;
+    color: #b9c9a3;
+}
+
+
+/* Project Link */
+
+.experience-link {
+    display: inline-block;
+
+    margin-top: 1.6cqw;
+    padding: 0.8cqw 1.2cqw;
+
+    border: 1px solid #879b73;
+    border-radius: 3px;
+
+    color: #e5e3b0;
+    font-size: 1.3cqw;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.experience-link:hover {
+    background: #e5e3b0;
+    color: #20382b;
+
+    box-shadow: 0 0 12px #e5e3b055;
+}
+/* =========================
+   LEZA OS - MY INTERESTS
+========================= */
+
+.interest-player {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8cqw;
+}
+
+
+/* Now Exploring */
+
+.interest-now-playing {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    align-items: center;
+    gap: 3cqw;
+
+    padding: 1.5cqw 0 2cqw;
+}
+
+
+/* Rotating Vinyl */
+
+.interest-vinyl {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 1px solid #879b73;
+
+    background: repeating-radial-gradient(
+        circle,
+        #172c23 0px,
+        #172c23 5px,
+        #425b43 6px,
+        #172c23 7px
+    );
+
+    box-shadow: 0 0 20px #0005;
+
+    animation: interestSpin 12s linear infinite;
+}
+
+
+@keyframes interestSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* Vinyl Center Label */
+
+.vinyl-label {
+    position: relative;
+
+    width: 36%;
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    border: 3px double #304b39;
+
+    background: #a4b785;
+    color: #20382b;
+
+    font-size: 1.1cqw;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.8;
+}
+
+
+.vinyl-label::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 0.5cqw;
+    height: 0.5cqw;
+
+    transform: translate(-50%, -50%);
+
+    background: #20382b;
+    border-radius: 50%;
+}
+
+
+/* Track Information */
+
+.interest-display {
+    min-width: 0;
+}
+
+
+.interest-status {
+    margin-bottom: 1cqw;
+
+    font-size: 1.1cqw;
+    letter-spacing: 0.08em;
+
+    color: #a7bd8f;
+}
+
+
+#interest-title {
+    margin: 0 0 1.2cqw;
+
+    font-size: 2.6cqw;
+    color: #e5e3b0;
+
+    text-shadow: 0 0 8px #e5e3b044;
+}
+
+
+#interest-description {
+    min-height: 10cqw;
+
+    font-size: 1.4cqw;
+    line-height: 1.65;
+
+    color: #b9c9a3;
+}
+
+
+/* Animated Sound Wave */
+
+.interest-wave {
+    height: 3cqw;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.4cqw;
+    margin: 1.5cqw 0;
+}
+
+
+.interest-wave span {
+    flex: 1;
+    height: var(--bar-height);
+
+    background: #a7bd8f;
+
+    animation: interestWave 1.2s
+        ease-in-out infinite alternate;
+
+    animation-delay: var(--delay);
+}
+
+
+@keyframes interestWave {
+
+    from {
+        transform: scaleY(0.3);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+
+}
+
+
+/* Previous / Next Buttons */
+
+.interest-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 2cqw;
+}
+
+
+.interest-controls button {
+    padding: 0.5cqw 1.2cqw;
+
+    border: 1px solid #879b73;
+    border-radius: 3px;
+
+    background: transparent;
+    color: #e5e3b0;
+
+    font-size: 1.5cqw;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.interest-controls button:hover {
+    background: #e5e3b0;
+    color: #20382b;
+}
+
+
+#interest-counter {
+    font-size: 1.4cqw;
+    color: #b9c9a3;
+}
+
+
+/* Playlist */
+
+.interest-playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8cqw;
+
+    padding-top: 1.4cqw;
+    border-top: 1px solid #879b73;
+}
+
+
+.playlist-heading {
+    margin-bottom: 0.6cqw;
+
+    font-size: 1.2cqw;
+    letter-spacing: 0.08em;
+
+    color: #a7bd8f;
+}
+
+
+/* Track Buttons */
+
+.interest-track {
+    display: flex;
+    align-items: center;
+    gap: 1.5cqw;
+
+    width: 100%;
+    padding: 1.2cqw 1.5cqw;
+
+    border: 1px solid #879b7355;
+    border-radius: 3px;
+
+    background: #b9d39908;
+    color: #e5e3b0;
+
+    font-family: "Courier New", monospace;
+    font-size: 1.5cqw;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.interest-track strong {
+    flex: 1;
+}
+
+
+.interest-track small {
+    font-size: 1cqw;
+    color: #a7bd8f;
+}
+
+
+.interest-track:hover {
+    background: #b9d39922;
+    border-color: #b9d399;
+}
+
+
+.interest-track.active {
+    background: #b9d39933;
+    border-color: #dce8b4;
+
+    box-shadow: 0 0 10px #dce8b422;
+}
+
+
+.interest-track:focus-visible,
+.interest-controls button:focus-visible {
+    outline: 2px solid #dce8b4;
+    outline-offset: 2px;
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .interest-vinyl,
+    .interest-wave span {
+        animation: none;
+    }
+
+}

@@ -1,0 +1,1281 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #302724;
+    color: #292929;
+    font-family: "Kalam", cursive;
+}
+
+/* =========================
+   整个展板
+========================= */
+
+.collection-wall {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 550px;
+
+    background-image: url("assets/images/collection-background.png");
+    background-size: 100% calc(100% - 100px);
+    background-position: center 64px;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* =========================
+   顶部标题
+========================= */
+
+.collection-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 100;
+    pointer-events: none;
+}
+
+.collection-header h1 {
+    margin: 0;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(20px, 2.3vw, 36px);
+    font-weight: 900;
+    font-style: italic;
+
+    color: #ffd16e;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    text-shadow: none;
+    -webkit-text-stroke: 0;
+}
+
+/* 隐藏原来的副标题 */
+
+.collection-header p {
+    display: none;
+}
+
+/* 收藏数量 */
+
+#collection-count {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-family: "Kalam", cursive;
+    font-size: clamp(12px, 1.2vw, 18px);
+    font-weight: bold;
+
+    color: #f4d5a1;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* =========================
+   整个黄色展板拖动区域
+========================= */
+
+#collection-board {
+    position: absolute;
+
+    top: calc(64px + (100% - 100px) * 0.095);
+    bottom: calc(36px + (100% - 100px) * 0.095);
+
+    left: 5.8%;
+    right: 5.8%;
+
+    width: auto;
+    height: auto;
+
+    z-index: 5;
+}
+
+/* =========================
+   小卡
+========================= */
+
+.photocard {
+    position: absolute;
+
+    width: clamp(145px, 19vw, 290px);
+    max-width: 85%;
+
+    padding: 9px 9px 12px;
+
+    background: #fff0d8;
+    border: 2px solid #39312b;
+    border-radius: 2px;
+
+    box-shadow: 4px 7px 9px rgba(45, 29, 17, 0.3);
+
+    transform: rotate(var(--rotation, -3deg));
+
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    transition: box-shadow 0.2s ease;
+}
+
+.photocard:hover {
+    box-shadow: 6px 10px 15px rgba(45, 29, 17, 0.4);
+}
+
+.photocard.dragging {
+    cursor: grabbing;
+    box-shadow: 10px 15px 20px rgba(45, 29, 17, 0.35);
+}
+
+/* 去掉点击产生的蓝色边框 */
+
+.photocard:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.photocard:focus-visible {
+    outline: 2px dashed #87532e;
+    outline-offset: 4px;
+}
+
+/* =========================
+   彩色图钉
+========================= */
+
+.photocard::before {
+    content: "";
+    position: absolute;
+
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 15px;
+    height: 15px;
+
+    border-radius: 50%;
+    border: 2px solid #292929;
+
+    background: var(--pin-color, #ce535c);
+
+    box-shadow:
+        inset 2px 2px 0 rgba(255,255,255,0.35),
+        2px 3px 2px rgba(0,0,0,0.3);
+
+    z-index: 2;
+}
+
+/* =========================
+   小卡内容
+========================= */
+
+.photocard img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.75 / 1;
+    object-fit: cover;
+
+    border: 1px solid #292929;
+    pointer-events: none;
+}
+
+.photocard h3 {
+    margin: 6px 0 0;
+    font-size: clamp(13px, 1.4vw, 23px);
+    color: #65507f;
+}
+
+.photocard p {
+    margin: 0;
+    font-size: clamp(10px, 0.9vw, 14px);
+    line-height: 1.3;
+}
+
+.photocard-number {
+    display: block;
+    margin-top: 4px;
+    text-align: right;
+    font-size: 12px;
+    color: #65507f;
+}
+
+/* =========================
+   空收藏提示
+========================= */
+
+#empty-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    text-align: center;
+
+    color: #896a45;
+    font-size: 20px;
+
+    pointer-events: none;
+}
+
+/* =========================
+   底部操作提示
+========================= */
+
+.wall-tip {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90%;
+    height: 36px;
+    line-height: 36px;
+
+    margin: 0;
+
+    text-align: center;
+    font-size: 13px;
+    color: #d8b998;
+
+    pointer-events: none;
+}
+
+/* =========================
+   返回按钮
+========================= */
+
+.back-button {
+    position: absolute;
+    top: 12px;
+    left: 2%;
+
+    z-index: 200;
+
+    padding: 7px 14px;
+
+    background: #ffd16e;
+    color: #292929;
+
+    border: 3px solid #292929;
+    border-radius: 5px;
+
+    box-shadow: 4px 4px 0 #191919;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(10px, 1vw, 15px);
+    font-style: italic;
+    text-decoration: none;
+
+    transition: transform 0.2s;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+}
+
+/* =========================
+   小卡放大窗口
+========================= */
+
+#collection-modal {
+    position: fixed;
+
+    width: min(85vw, 700px);
+    max-height: 90dvh;
+
+    overflow: auto;
+    padding: 25px;
+
+    background: #fff0d8;
+    border: 4px solid #292929;
+    border-radius: 5px;
+
+    box-shadow: 10px 10px 0 #292929;
+
+    color: #65507f;
+}
+
+#collection-modal::backdrop {
+    background: rgba(30, 23, 22, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+#modal-image {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    border: 2px solid #292929;
+}
+
+#modal-close {
+    position: absolute;
+    right: 8px;
+    top: 5px;
+
+    border: none;
+    background: transparent;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+#modal-title {
+    margin-bottom: 0;
+}
+
+#modal-description {
+    margin-top: 5px;
+}
+
+#modal-number {
+    display: block;
+    text-align: right;
+}
+
+#visit-album {
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 8px 15px;
+
+    background: #ffd16e;
+    border: 2px solid #292929;
+
+    color: #292929;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* =========================
+   手机屏幕适配
+========================= */
+
+@media (max-width: 600px) {
+
+    .collection-header {
+        height: 90px;
+        align-items: flex-end;
+        padding-bottom: 8px;
+    }
+
+    .collection-header h1 {
+        font-size: 20px;
+        letter-spacing: 0;
+    }
+
+    .collection-wall {
+        background-size: 100% calc(100% - 126px);
+        background-position: center 90px;
+    }
+
+    #collection-board {
+        top: calc(90px + (100% - 126px) * 0.095);
+        bottom: calc(36px + (100% - 126px) * 0.095);
+    }
+
+    .photocard {
+        width: 42%;
+    }
+
+    .back-button {
+        font-size: 9px;
+        padding: 5px 8px;
+    }
+
+    #collection-count {
+        top: 24px;
+        font-size: 11px;
+    }
+
+    .wall-tip {
+        font-size: 11px;
+    }
+}
+/* =================================
+   Retro Collection Navigation
+================================= */
+
+/* 上下区域的背景颜色 */
+
+body {
+    background: #45636e;
+}
+
+/* My Collection 标题 */
+
+.collection-header h1 {
+    position: relative;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(24px, 3vw, 46px);
+    font-weight: 900;
+    font-style: italic;
+
+    color: #f7c66a;
+
+    letter-spacing: -1px;
+    text-transform: uppercase;
+
+    -webkit-text-stroke: 1.5px #292929;
+
+    text-shadow:
+        2px 2px 0 #292929,
+        3px 3px 0 #292929,
+        4px 4px 0 #292929;
+
+    transform: rotate(-2deg);
+}
+
+/* 标题下方的手绘橙色线条 */
+
+.collection-header h1::after {
+    content: "";
+
+    position: absolute;
+    bottom: -3px;
+    left: 12%;
+
+    width: 76%;
+    height: 4px;
+
+    background: #d96a42;
+
+    border-radius: 70% 20% 50% 30%;
+
+    transform: rotate(-1deg);
+}
+
+/* 返回按钮 */
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    top: 12px;
+    left: 2%;
+
+    padding: 8px 16px;
+
+    background: #eec16e;
+    color: #292929;
+
+    border: 2.5px solid #292929;
+    border-radius: 5px;
+
+    box-shadow: 4px 4px 0 #292929;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(10px, 1vw, 15px);
+    font-weight: 900;
+    font-style: italic;
+
+    transform: rotate(-2deg);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* 返回按钮的箭头 */
+
+.back-button span {
+    display: inline-block;
+    font-size: 1.5em;
+    line-height: 1;
+
+    transition: transform 0.2s ease;
+}
+
+/* 鼠标悬停 */
+
+.back-button:hover {
+    background: #ffd98b;
+
+    transform: rotate(0deg) translateY(-3px);
+
+    box-shadow: 5px 7px 0 #292929;
+}
+
+.back-button:hover span {
+    transform: translateX(-4px);
+}
+
+/* 按下按钮 */
+
+.back-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #292929;
+}
+
+/* 右上角收藏数量 */
+
+#collection-count {
+    right: 2.5%;
+
+    padding: 5px 13px;
+
+    background: #b65c70;
+    color: #fff0d8;
+
+    border: 2px solid #292929;
+    border-radius: 2px;
+
+    box-shadow: 3px 3px 0 #292929;
+
+    font-family: "Kalam", cursive;
+    font-size: clamp(11px, 1.1vw, 17px);
+    font-weight: 700;
+
+    transform: translateY(-50%) rotate(2deg);
+}
+
+/* 底部操作提示 */
+
+.wall-tip {
+    font-family: "Kalam", cursive;
+    font-size: clamp(11px, 1vw, 15px);
+
+    font-weight: 400;
+    letter-spacing: 1px;
+
+    color: #f6dfb7;
+    text-transform: uppercase;
+}
+
+/* 手机适配 */
+
+@media (max-width: 600px) {
+
+    .collection-header h1 {
+        font-size: 23px;
+        -webkit-text-stroke: 0.8px #292929;
+    }
+
+    .collection-header h1::after {
+        height: 3px;
+    }
+
+    .back-button {
+        font-size: 9px;
+        padding: 5px 8px;
+        gap: 5px;
+    }
+
+    #collection-count {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+
+    .wall-tip {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+}
+/* ==================================
+   Retro Record Store Navigation
+================================== */
+
+body {
+    background: #bd502d;
+}
+
+.collection-wall {
+    background-color: #bd502d;
+}
+
+/* 顶部复古招牌 */
+
+.collection-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #bd502d;
+
+    border-bottom: 3px solid #292929;
+
+    transform: none;
+    pointer-events: none;
+}
+
+/* MY COLLECTION 空心标题 */
+
+.collection-header h1 {
+    margin: 0;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(22px, 3vw, 46px);
+
+    font-weight: 900;
+    font-style: italic;
+
+    color: transparent;
+    -webkit-text-stroke: 1.8px #ffdc83;
+
+    letter-spacing: 1.5px;
+
+    text-shadow: none;
+    transform: none;
+}
+
+/* 删除之前的标题下划线 */
+
+.collection-header h1::before,
+.collection-header h1::after {
+    content: none;
+}
+
+.collection-header p {
+    display: none;
+}
+
+/* 返回按钮 */
+
+.back-button {
+    position: absolute;
+    top: 50%;
+    top: 13px;
+    left: 2%;
+
+    z-index: 100;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 16px;
+
+    background: #f5d18a;
+    color: #292929;
+
+    border: 2px solid #292929;
+    border-radius: 4px;
+
+    box-shadow: 3px 3px 0 #292929;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(10px, 1vw, 15px);
+    font-weight: 900;
+    font-style: italic;
+
+    text-decoration: none;
+
+    transform: none;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.back-button:hover {
+    background: #ffe4a6;
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 0 #292929;
+}
+
+.back-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #292929;
+}
+
+/* 收藏数量 */
+
+#collection-count {
+    position: absolute;
+    right: 2%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    color: #ffdc83;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(11px, 1.1vw, 17px);
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: 1px;
+}
+
+/* 底部操作提示 */
+
+.wall-tip {
+    bottom: 0;
+    height: 36px;
+    line-height: 36px;
+
+    margin: 0;
+
+    color: #ffdc83;
+
+    font-family: "Kalam", cursive;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+/* 手机适配 */
+
+@media (max-width: 600px) {
+
+    .collection-header h1 {
+        font-size: 18px;
+        letter-spacing: 0;
+        -webkit-text-stroke: 1px #ffdc83;
+    }
+
+    .back-button {
+        top: 18px;
+        left: 1.5%;
+        font-size: 8px;
+        padding: 6px;
+    }
+
+    #collection-count {
+        font-size: 9px;
+        letter-spacing: 0;
+        right: 1.5%;
+    }
+
+    .wall-tip {
+        font-size: 11px;
+    }
+}
+/* Restore Back to Records Button */
+
+.back-button {
+    position: fixed;
+    top: 12px;
+    left: 2%;
+    z-index: 9999;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+
+    padding: 9px 16px;
+
+    background: #f5d18a;
+    color: #292929;
+
+    border: 2px solid #292929;
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 #292929;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(10px, 1vw, 15px);
+    font-weight: 900;
+    font-style: italic;
+    text-decoration: none;
+
+    transform: none;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: #ffe4a6;
+    transform: translateY(-2px);
+    box-shadow: 3px 5px 0 #292929;
+}
+
+.back-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #292929;
+}
+
+/* ==================================
+   Interactive Photocard Controls
+================================== */
+
+.photocard {
+
+    --card-scale: 1;
+
+    transform:
+        rotate(var(--rotation, -3deg))
+        scale(var(--card-scale, 1));
+
+    transform-origin: center center;
+
+    overflow: visible;
+
+    transition: box-shadow 0.2s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 去掉原来的默认选中边框 */
+
+.photocard:focus {
+    outline: none;
+}
+
+
+/* 选中小卡 */
+
+.photocard.selected {
+
+    outline: 2px dashed #936038;
+    outline-offset: 5px;
+
+}
+
+
+/* 旋转和缩放按钮 */
+
+.rotate-handle,
+.resize-handle {
+
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    padding: 0;
+
+    background: #ffd16e;
+    color: #292929;
+
+    border: 2px solid #292929;
+
+    box-shadow: 2px 2px 0 #292929;
+
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+
+    line-height: 1;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    touch-action: none;
+    user-select: none;
+
+    z-index: 20;
+
+    transition:
+        opacity 0.15s ease,
+        background 0.15s ease;
+
+}
+
+
+/* 上方旋转按钮 */
+
+.rotate-handle {
+
+    top: -46px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    cursor: grab;
+
+}
+
+
+/* 旋转按钮连接线 */
+
+.rotate-handle::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 100%;
+    left: 50%;
+
+    width: 2px;
+    height: 14px;
+
+    background: #936038;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/* 右下角缩放按钮 */
+
+.resize-handle {
+
+    right: -14px;
+    bottom: -14px;
+
+    border-radius: 3px;
+
+    cursor: nwse-resize;
+
+}
+
+
+/* 选中后才显示按钮 */
+
+.photocard.selected .rotate-handle,
+.photocard.selected .resize-handle {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+}
+
+
+/* Hover 效果 */
+
+.rotate-handle:hover,
+.resize-handle:hover {
+
+    background: #fff0bc;
+
+}
+
+
+/* 正在旋转 */
+
+.photocard.rotating,
+.photocard.rotating .rotate-handle {
+
+    cursor: grabbing;
+
+}
+
+
+/* 正在缩放 */
+
+.photocard.resizing {
+
+    cursor: nwse-resize;
+
+}
+
+
+/* 操作时不添加额外的动画延迟 */
+
+.photocard.dragging,
+.photocard.rotating,
+.photocard.resizing {
+
+    transition: none;
+
+    box-shadow:
+        7px 10px 15px rgba(45, 29, 17, 0.3);
+
+}
+
+
+/* 键盘操作时的焦点提示 */
+
+.rotate-handle:focus-visible,
+.resize-handle:focus-visible {
+
+    outline: 2px solid #507d87;
+    outline-offset: 3px;
+
+}
+
+
+/* 手机适配 */
+
+@media (max-width: 600px) {
+
+    .rotate-handle,
+    .resize-handle {
+
+        width: 24px;
+        height: 24px;
+
+        font-size: 17px;
+
+    }
+
+    .rotate-handle {
+        top: -42px;
+    }
+
+}
+
+/* ==================================
+   Individual Collectible Stickers
+================================== */
+
+.photocard.sticker-item {
+
+    width: clamp(100px, 13vw, 200px);
+
+    max-width: 85%;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    cursor: grab;
+
+}
+
+
+/* Remove the colored pin */
+
+.photocard.sticker-item::before {
+
+    content: none;
+
+    display: none;
+
+}
+
+
+/* Original sticker image */
+
+.photocard.sticker-item img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: auto;
+
+    object-fit: contain;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    filter: drop-shadow(
+        2px 3px 2px rgba(45, 29, 17, 0.15)
+    );
+
+}
+
+
+/* Remove rectangular shadows */
+
+.photocard.sticker-item:hover,
+.photocard.sticker-item.dragging,
+.photocard.sticker-item.rotating,
+.photocard.sticker-item.resizing {
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+
+/* Hover effect follows sticker shape */
+
+.photocard.sticker-item:hover img {
+
+    filter: drop-shadow(
+        3px 5px 4px rgba(45, 29, 17, 0.22)
+    );
+
+}
+
+
+/* Dragging */
+
+.photocard.sticker-item.dragging {
+
+    cursor: grabbing;
+
+}
+
+
+/* Selected sticker */
+
+.photocard.sticker-item.selected {
+
+    outline: none;
+
+    box-shadow: none;
+
+}
+
+
+/* Rotation handle */
+
+.sticker-item .rotate-handle {
+
+    top: -32px;
+
+}
+
+
+/* Remove the rotation connecting line */
+
+.sticker-item .rotate-handle::after {
+
+    content: none;
+
+}
+
+
+/* Resize handle */
+
+.sticker-item .resize-handle {
+
+    right: -8px;
+
+    bottom: -8px;
+
+}
+
+
+/* Mobile adaptation */
+
+@media (max-width: 600px) {
+
+    .photocard.sticker-item {
+
+        width: 28%;
+
+    }
+
+}
+/* ==============================
+   Vertical Random Card
+============================== */
+
+.photocard.vertical-card {
+
+    width: clamp(90px, 11vw, 180px);
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    cursor: grab;
+}
+
+.photocard.vertical-card img {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    aspect-ratio: auto;
+
+    object-fit: contain;
+
+    border: none;
+
+    border-radius: 0;
+
+    background: transparent;
+
+    pointer-events: none;
+
+    filter: drop-shadow(3px 5px 4px #0003);
+}
+
+.photocard.vertical-card:hover,
+.photocard.vertical-card.selected,
+.photocard.vertical-card.dragging,
+.photocard.vertical-card.rotating,
+.photocard.vertical-card.resizing {
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+}
+
+.photocard.vertical-card.dragging {
+
+    cursor: grabbing;
+}
+/* Remove the pin from Beyond Sight vertical card */
+
+.photocard.vertical-card::before {
+    content: none;
+    display: none;
+}

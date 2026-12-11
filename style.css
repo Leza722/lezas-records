@@ -1,0 +1,238 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #252525;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.storefront {
+    position: relative;
+    width: 100%;
+    max-width: 1800px;
+}
+
+.storefront-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.enter-button {
+    position: absolute;
+    left: 49.6%;
+    top: 77%;
+
+    transform: translate(-50%, -50%);
+
+    background: #FFD477;
+    color: #292929;
+
+    border: 3px solid #292929;
+    border-radius: 12px 8px 14px 7px;
+
+    padding: 0.9% 1.2%;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: clamp(10px, 1.4vw, 24px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5px;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: 4px 5px 0 #292929;
+    cursor: pointer;
+
+    animation: floatButton 4s ease-in-out infinite;
+    transition: background 0.2s, scale 0.2s;
+}
+
+/* 上下浮动动画 */
+
+@keyframes floatButton {
+    0%, 100% {
+        transform: translate(-50%, -50%)
+                   translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translate(-50%, -50%)
+                   translateY(-8px) rotate(2deg);
+    }
+}
+
+/* 鼠标悬停效果 */
+
+.enter-button:hover {
+    animation-play-state: paused;
+    background: #FFF0AC;
+    scale: 1.08;
+}
+
+/* 点击时的按压效果 */
+
+.enter-button:active {
+    scale: 0.95;
+    box-shadow: 1px 2px 0 #292929;
+}
+
+/* 两侧的装饰小星星 */
+
+.spark {
+    position: absolute;
+    color: #FFE9A8;
+    font-size: 1.5em;
+    -webkit-text-stroke: 1px #292929;
+
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.spark-left {
+    left: -22px;
+    top: -15px;
+}
+
+.spark-right {
+    right: -20px;
+    bottom: -12px;
+    animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* 右侧箭头 */
+
+.arrow {
+    display: inline-block;
+    margin-left: 4px;
+}
+
+/* 键盘访问提示 */
+
+.enter-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+/* 减少动画的无障碍设置 */
+
+@media (prefers-reduced-motion: reduce) {
+    .enter-button,
+    .spark {
+        animation: none;
+    }
+}
+/* About the Artist 交互区域 */
+
+.artist-poster {
+    position: absolute;
+
+    left: 65.5%;
+    top: 30.6%;
+    width: 16.5%;
+    height: 45.2%;
+
+    border: 3px solid transparent;
+    border-radius: 4px;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    animation: posterGlow 2.5s ease-in-out infinite;
+    transition: background 0.3s;
+}
+
+/* 呼吸式高亮动画 */
+
+@keyframes posterGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 2px #FFE5A055;
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px #FFE5A0,
+                    0 0 18px #FFD477;
+    }
+}
+
+/* 鼠标悬停 */
+
+.artist-poster:hover,
+.artist-poster:focus-visible {
+    animation: none;
+    border-color: #FFF0AC;
+    background: rgba(255, 240, 172, 0.12);
+    box-shadow: 0 0 20px #FFD477;
+}
+
+/* 漫画小星星 */
+
+.poster-spark {
+    position: absolute;
+    right: -8%;
+    top: -6%;
+
+    font-size: clamp(18px, 3vw, 48px);
+    color: #FFD477;
+
+    -webkit-text-stroke: 1.5px #292929;
+
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+/* 点击提示 */
+
+.poster-hint {
+    position: absolute;
+    bottom: -5%;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(-3deg);
+
+    background: #FFD477;
+    color: #292929;
+
+    border: 3px solid #292929;
+    border-radius: 8px;
+    padding: 6px 12px;
+
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(8px, 1.1vw, 18px);
+
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 #292929;
+
+    transition: transform 0.3s;
+}
+
+.artist-poster:hover .poster-hint {
+    transform: translateX(-50%) rotate(2deg) scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .artist-poster,
+    .poster-spark {
+        animation: none;
+    }
+}

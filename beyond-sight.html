@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beyond Sight | Leza's Records</title>
+
+    <link rel="stylesheet" href="beyond-sight.css">
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         ALBUM ROOM
+    ============================== -->
+
+    <main class="album-room">
+
+        <!-- Background -->
+
+        <img
+            src="assets/images/albums/beyond-sight/background.png"
+            class="album-background"
+            alt=""
+        >
+
+        <!-- Navigation -->
+
+        <header class="album-header">
+
+            <a href="album.html" class="nav-button">
+                ← BACK TO RECORDS
+            </a>
+
+            <div class="album-heading">
+
+                <span>RECORD NO. 002 / PRODUCT DESIGN</span>
+
+                <h1>BEYOND SIGHT</h1>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==============================
+             INTERACTIVE OBJECTS
+        ============================== -->
+
+        <div class="album-world" id="album-world">
+
+            <!-- Photo Book -->
+
+            <button class="album-item photobook"
+                    data-item="photobook"
+                    aria-label="Open Photo Book">
+
+                <img
+                    src="assets/images/albums/beyond-sight/photobook.png"
+                    alt="Photo Book"
+                >
+
+                <span class="item-label">PHOTO BOOK</span>
+
+            </button>
+
+
+            <!-- Design Notes -->
+
+            <button class="album-item notes"
+                    data-item="notes"
+                    aria-label="Read Design Notes">
+
+                <img
+                    src="assets/images/albums/beyond-sight/notes.png"
+                    alt="Design Notes"
+                >
+
+                <span class="item-label">DESIGN NOTES</span>
+
+            </button>
+
+
+            <!-- Random Card -->
+
+            <button class="album-item random-card"
+                    data-item="card"
+                    aria-label="Reveal Random Card">
+
+                <img
+                    src="assets/images/albums/beyond-sight/card-back.png"
+                    alt="Mystery Card"
+                >
+
+                <span class="item-label">RANDOM CARD</span>
+
+            </button>
+
+
+            <!-- Sticker Pack -->
+
+            <button class="album-item sticker-pack"
+                    data-item="stickers"
+                    aria-label="Open Sticker Pack">
+
+                <img
+                    src="assets/images/albums/beyond-sight/sticker-pack.png"
+                    alt="Sticker Pack"
+                >
+
+                <span class="item-label">STICKER PACK</span>
+
+            </button>
+
+
+            <!-- CD -->
+
+            <button class="album-item cd"
+                    data-item="cd"
+                    aria-label="Play CD">
+
+                <img
+                    src="assets/images/albums/beyond-sight/cd.png"
+                    alt="Beyond Sight CD"
+                >
+
+                <span class="item-label">CD</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Bottom Guide -->
+
+        <footer class="album-footer">
+
+            <div class="interaction-guide">
+
+                <span>✦ CLICK TO EXPLORE</span>
+
+                <span>✥ DRAG TO ARRANGE</span>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ==============================
+         STICKER PACK OVERLAY
+    ============================== -->
+
+    <div class="sticker-overlay"
+         id="sticker-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="sticker-title"
+         hidden>
+
+        <!-- Close Button -->
+
+        <button class="sticker-close"
+                id="sticker-close"
+                aria-label="Close sticker pack">
+
+            ✕
+
+        </button>
+
+
+        <!-- Sticker Heading -->
+
+        <div class="sticker-heading">
+
+            <span>BEYOND SIGHT / RECORD 002</span>
+
+            <h2 id="sticker-title">STICKER PACK</h2>
+
+            <p id="sticker-instruction">
+                A little piece of the city.
+            </p>
+
+        </div>
+
+
+        <!-- Opening Animation -->
+
+        <div class="sticker-opening"
+             id="sticker-opening">
+
+            <img
+                src="assets/images/albums/beyond-sight/sticker-pack.png"
+                alt="Sticker Pack"
+            >
+
+        </div>
+
+
+        <!-- Four Collectible Stickers -->
+
+        <div class="sticker-display"
+             id="sticker-display">
+
+            <!-- Sticker 01 -->
+
+            <button class="collectible-sticker"
+                    data-sticker="01"
+                    style="--angle: -12deg; --delay: 0s;">
+
+                <img
+                    src="assets/images/albums/beyond-sight/stickers/sticker-01.png"
+                    alt="Sticker 01"
+                >
+
+                <span>+ COLLECT</span>
+
+            </button>
+
+
+            <!-- Sticker 02 -->
+
+            <button class="collectible-sticker"
+                    data-sticker="02"
+                    style="--angle: 8deg; --delay: 0.15s;">
+
+                <img
+                    src="assets/images/albums/beyond-sight/stickers/sticker-02.png"
+                    alt="Sticker 02"
+                >
+
+                <span>+ COLLECT</span>
+
+            </button>
+
+
+            <!-- Sticker 03 -->
+
+            <button class="collectible-sticker"
+                    data-sticker="03"
+                    style="--angle: -7deg; --delay: 0.3s;">
+
+                <img
+                    src="assets/images/albums/beyond-sight/stickers/sticker-03.png"
+                    alt="Sticker 03"
+                >
+
+                <span>+ COLLECT</span>
+
+            </button>
+
+
+            <!-- Sticker 04 -->
+
+            <button class="collectible-sticker"
+                    data-sticker="04"
+                    style="--angle: 10deg; --delay: 0.45s;">
+
+                <img
+                    src="assets/images/albums/beyond-sight/stickers/sticker-04.png"
+                    alt="Sticker 04"
+                >
+
+                <span>+ COLLECT</span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Sticker Collection Actions -->
+
+        <div class="sticker-actions">
+
+            <p id="sticker-count">
+                0 / 4 STICKERS COLLECTED
+            </p>
+
+            <button id="collect-all-stickers">
+                + COLLECT ALL STICKERS
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         RANDOM CARD OVERLAY
+    ============================== -->
+
+    <div class="random-card-overlay"
+         id="random-card-overlay"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="random-card-title"
+         hidden>
+
+        <!-- Close Button -->
+
+        <button class="random-card-close"
+                id="random-card-close"
+                aria-label="Close random card">
+
+            ✕
+
+        </button>
+
+
+        <!-- Random Card Heading -->
+
+        <div class="random-card-heading">
+
+            <span>BEYOND SIGHT / RECORD 002</span>
+
+            <h2 id="random-card-title">RANDOM CARD</h2>
+
+            <p id="random-card-message">
+                Discover another side of the city.
+            </p>
+
+        </div>
+
+
+        <!-- Card Reveal Animation -->
+
+        <div class="card-reveal-stage">
+
+            <div class="card-reveal-glow"></div>
+
+            <div class="card-flipper"
+                 id="card-flipper">
+
+                <!-- Card Back -->
+
+                <img
+                    class="mystery-side"
+                    src="assets/images/albums/beyond-sight/card-back.png"
+                    alt="Mystery Card"
+                >
+
+                <!-- Card Front -->
+
+                <img
+                    class="revealed-side"
+                    src="assets/images/albums/beyond-sight/card-front.png"
+                    alt="Beyond Sight Random Card"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- Random Card Collection Actions -->
+
+        <div class="random-card-actions"
+             id="random-card-actions">
+
+            <button id="collect-random-card">
+                + ADD TO COLLECTION
+            </button>
+
+            <p id="random-card-status">
+                RECORD NO. 002
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         CD MUSIC PLAYER
+    ============================== -->
+
+    <audio
+        id="album-music"
+        src="assets/images/albums/beyond-sight/music.mp3"
+        preload="metadata"
+        loop>
+    </audio>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+<!-- ==============================
+     DESIGN NOTES OVERLAY
+============================== -->
+
+<div class="notes-overlay"
+     id="notes-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="notes-overlay-title"
+     hidden>
+
+    <button class="notes-close"
+            id="notes-close"
+            aria-label="Close design notes">
+        ✕
+    </button>
+
+    <div class="notes-heading">
+
+        <span>BEYOND SIGHT / RECORD 002</span>
+
+        <h2 id="notes-overlay-title">DESIGN NOTES</h2>
+
+        <p>Fragments of my design journey.</p>
+
+    </div>
+
+    <div class="notes-paper" id="notes-paper">
+
+        <div class="notes-paperclip"></div>
+
+        <div class="notes-paper-header">
+
+            <span id="notes-category">
+                FIELD RESEARCH
+            </span>
+
+            <span id="notes-number">
+                NOTE 01
+            </span>
+
+        </div>
+
+        <h3 id="notes-title"></h3>
+
+        <div class="notes-divider"></div>
+
+        <p id="notes-content"></p>
+
+        <div class="notes-reflection">
+
+            <span>NOTE TO SELF</span>
+
+            <p id="notes-thought"></p>
+
+        </div>
+
+        <div class="notes-signature">
+            Leza's research journal
+        </div>
+
+    </div>
+
+    <div class="notes-navigation">
+
+        <button id="notes-prev">
+            ← PREV
+        </button>
+
+        <span id="notes-page">
+            01 / 08
+        </span>
+
+        <button id="notes-next">
+            NEXT →
+        </button>
+
+    </div>
+
+    <div class="notes-dots" id="notes-dots"></div>
+
+</div>
+
+<!-- ==============================
+     PHOTO BOOK OVERLAY
+============================== -->
+
+<div class="bs-book-overlay"
+     id="bs-book-overlay"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="bs-book-heading"
+     hidden>
+
+    <button class="bs-book-close"
+            id="bs-book-close"
+            aria-label="Close photo book">
+        ✕
+    </button>
+
+    <div class="bs-book-heading">
+
+        <span>BEYOND SIGHT / RECORD 002</span>
+
+        <h2 id="bs-book-heading">PHOTO BOOK</h2>
+
+        <p>From an idea to something real.</p>
+
+    </div>
+
+    <!-- Open book -->
+
+    <div class="bs-book" id="bs-book">
+
+        <!-- Left page -->
+
+        <section class="bs-book-page bs-left-page"
+                 id="bs-left-page">
+        </section>
+
+        <!-- Right page -->
+
+        <section class="bs-book-page bs-right-page"
+                 id="bs-right-page">
+        </section>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="bs-book-navigation">
+
+        <button id="bs-book-prev">
+            ← PREV
+        </button>
+
+        <span id="bs-book-counter">
+            01 / 06
+        </span>
+
+        <button id="bs-book-next">
+            NEXT →
+        </button>
+
+    </div>
+
+    <div class="bs-book-dots"
+         id="bs-book-dots">
+    </div>
+
+    <p class="bs-book-guide">
+        CLICK AN IMAGE TO TAKE A CLOSER LOOK
+    </p>
+
+    <!-- Image zoom -->
+
+    <div class="bs-image-viewer"
+         id="bs-image-viewer"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Enlarged project image"
+         hidden>
+
+        <button id="bs-image-close"
+                aria-label="Close enlarged image">
+            ✕
+        </button>
+
+        <img id="bs-enlarged-image"
+             alt="Enlarged project image">
+
+        <p id="bs-enlarged-caption"></p>
+
+    </div>
+
+</div>
+
+    <script src="beyond-sight.js"></script>
+
+</body>
+
+</html>

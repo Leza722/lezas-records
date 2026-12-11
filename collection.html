@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>My Collection | Leza's Records</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Kalam:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="collection.css">
+</head>
+
+<body>
+
+    <main class="collection-wall">
+
+        <!-- 返回按钮 -->
+
+        <a href="album.html" class="back-button">
+            <span>←</span>
+            BACK TO RECORDS
+        </a>
+
+        <!-- 顶部标题 -->
+
+        <header class="collection-header">
+
+            <h1>My Collection</h1>
+
+            <span id="collection-count">
+                0 COLLECTED
+            </span>
+
+        </header>
+
+        <!-- 整个展板：小卡可以自由移动 -->
+
+        <section
+            id="collection-board"
+            aria-label="Photocard Collection">
+
+            <div id="empty-message" hidden>
+                Your collection is waiting to begin.
+                <br>
+                Explore the records to discover your first photocard!
+            </div>
+
+        </section>
+
+        <!-- 底部操作提示 -->
+
+        <p class="wall-tip">
+            Drag to rearrange · Click to explore
+        </p>
+
+    </main>
+
+    <!-- 小卡放大窗口 -->
+
+    <dialog id="collection-modal">
+
+        <button
+            id="modal-close"
+            aria-label="Close">
+            ×
+        </button>
+
+        <img
+            id="modal-image"
+            alt="Collected photocard">
+
+        <h2 id="modal-title"></h2>
+
+        <p id="modal-description"></p>
+
+        <span id="modal-number"></span>
+
+        <a id="visit-album">
+            Explore this album →
+        </a>
+
+    </dialog>
+
+    <script src="collection.js"></script>
+
+</body>
+
+</html>

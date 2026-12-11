@@ -1,0 +1,792 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
+
+/* =========================
+   General Settings
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background-color: #211c1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* =========================
+   Album Store
+========================= */
+
+.album-store {
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+.store-background {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    filter:
+        brightness(1.10)
+        contrast(1.03)
+        saturate(1.08);
+}
+
+/* =========================
+   Album Guide
+========================= */
+
+.album-guide {
+    position: absolute;
+
+    left: 8.8%;
+    top: 32%;
+    width: 21%;
+
+    font-family: "Kalam", cursive;
+    font-size: 1.35cqw;
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: #211b18;
+}
+
+.album-guide p {
+    margin: 0 0 0.5em;
+}
+
+.guide-intro {
+    color: #211b18;
+    font-size: 1.35cqw;
+    font-weight: 700;
+}
+
+.guide-categories {
+    margin: 0.7em 0;
+    font-size: 1.6cqw;
+    font-weight: 700;
+}
+
+.guide-categories p {
+    margin-bottom: 0.35em;
+}
+
+.guide-categories p:nth-child(1) {
+    color: #85201b;
+}
+
+.guide-categories p:nth-child(2) {
+    color: #103f4b;
+}
+
+.guide-categories p:nth-child(3) {
+    color: #40254e;
+}
+
+.guide-tip {
+    color: #211b18;
+    font-size: 1.30cqw;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.guide-tip strong {
+    color: #85201b;
+    font-size: 1.50cqw;
+    font-weight: 700;
+}
+
+.guide-navigation {
+    display: none;
+}
+
+/* =========================
+   Record Shelves
+========================= */
+
+.shelf {
+    position: absolute;
+
+    left: 40%;
+    width: 53%;
+    height: 22%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+
+    gap: 3%;
+    padding: 0 2%;
+}
+
+.shelf-one {
+    top: 4%;
+}
+
+.shelf-two {
+    top: 37%;
+}
+
+.shelf-three {
+    top: 70%;
+}
+
+/* =========================
+   Category Labels
+========================= */
+
+.shelf-label {
+    position: absolute;
+
+    left: 50%;
+    right: auto;
+
+    transform: translate(-50%, -50%);
+
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+
+    width: max-content;
+    white-space: nowrap;
+
+    margin: 0;
+    padding: 0.15em 0.8em;
+
+    background: #ead5b2;
+    color: #302720;
+
+    font-family: "Kalam", cursive;
+    font-size: 1.45cqw;
+    font-weight: 700;
+
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    text-transform: uppercase;
+
+    border: 1.5px solid #302720;
+    border-radius: 4px;
+
+    box-shadow: 2px 2px 0 #302720;
+}
+
+.shelf-one .shelf-label {
+    top: 125%;
+    left: 45%;
+}
+
+.shelf-two .shelf-label {
+    top: 110%;
+    left: 45%;
+}
+
+.shelf-three .shelf-label {
+    top: 100%;
+    left: 50%;
+}
+
+/* =========================
+   Album Covers
+========================= */
+
+.album-record {
+    position: relative;
+    display: block;
+
+    height: 90%;
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+
+    filter: drop-shadow(4px 5px 3px #00000066);
+}
+
+.album-cover {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border: 2px solid #211c1a;
+}
+
+.album-record:hover,
+.album-record:focus-visible {
+    transform: translateY(-8px) scale(1.06);
+
+    filter:
+        drop-shadow(0 0 5px #FFD47788)
+        drop-shadow(0 0 12px #FFD47766);
+
+    z-index: 10;
+}
+
+.album-record:active {
+    transform: scale(0.96);
+}
+
+/* =========================
+   Navigation Position
+========================= */
+
+.sticker-navigation {
+    position: fixed;
+
+    bottom: 3.5%;
+    left: 2.5%;
+    right: 2.5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* =========================
+   Shared Sticker Style
+========================= */
+
+.nav-sticker {
+    --rotation: 0deg;
+    --sticker-color: #f4d184;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 17px 25px;
+
+    min-height: 76px;
+
+    background: transparent;
+    border: none;
+    margin: 0;
+
+    color: #302622;
+    text-decoration: none;
+
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    isolation: isolate;
+
+    transform: rotate(var(--rotation));
+
+    filter: drop-shadow(4px 5px 0 #302622);
+
+    transition:
+        transform 0.25s ease,
+        filter 0.25s ease;
+}
+
+/* Sticker outline and printed texture */
+
+.nav-sticker::before,
+.nav-sticker::after {
+    content: "";
+    position: absolute;
+
+    pointer-events: none;
+}
+
+.nav-sticker::before {
+    inset: 0;
+    background: #302622;
+    z-index: -2;
+}
+
+.nav-sticker::after {
+    inset: 3px;
+
+    background-color: var(--sticker-color);
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+
+    background-blend-mode: multiply;
+
+    z-index: -1;
+}
+
+/* =========================
+   Home — Arrow Sign
+========================= */
+
+.home-sticker {
+    --sticker-color: #f4d184;
+    --rotation: -5deg;
+
+    padding-left: 35px;
+    padding-right: 28px;
+}
+
+.home-sticker::before,
+.home-sticker::after {
+    clip-path: polygon(
+        0% 50%,
+        25% 0%,
+        25% 14%,
+        96% 9%,
+        100% 86%,
+        25% 91%,
+        25% 100%
+    );
+}
+
+.home-sticker .sticker-icon {
+    color: #a63c2b;
+}
+
+.home-sticker .sticker-text strong {
+    position: relative;
+}
+
+.home-sticker .sticker-text strong::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -5px;
+
+    height: 3px;
+
+    background: #a63c2b;
+
+    border-radius: 50%;
+
+    transform: rotate(-3deg);
+}
+
+/* =========================
+   Collection — Card Sticker
+========================= */
+
+.artist-sticker {
+    --sticker-color: #c95d48;
+    --rotation: 5deg;
+
+    color: #fff0cb;
+
+    padding: 18px 24px;
+    gap: 14px;
+}
+
+.artist-sticker::before,
+.artist-sticker::after {
+    clip-path: polygon(
+        3% 7%,
+        27% 4%,
+        50% 5%,
+        78% 0%,
+        97% 3%,
+        100% 87%,
+        77% 94%,
+        50% 92%,
+        5% 100%,
+        0% 48%
+    );
+}
+
+/* Mini photocard illustration */
+
+.artist-sticker .sticker-text::before {
+    content: "";
+
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    width: 25px;
+    height: 34px;
+
+    background: #67988b;
+
+    border: 2px solid #302622;
+    border-radius: 2px;
+
+    transform:
+        translateY(-55%)
+        rotate(-15deg);
+}
+
+.artist-sticker .sticker-text::after {
+    content: "";
+
+    position: absolute;
+
+    left: 23px;
+    top: 50%;
+
+    width: 25px;
+    height: 34px;
+
+    background:
+        linear-gradient(
+            #e99a48,
+            #e99a48
+        ) center 4px / 17px 20px no-repeat,
+        #f5e3c4;
+
+    border: 2px solid #302622;
+    border-radius: 2px;
+
+    box-shadow: 1px 2px #302622;
+
+    transform:
+        translateY(-45%)
+        rotate(7deg);
+}
+
+.artist-sticker .sticker-text {
+    margin-left: 38px;
+}
+
+.artist-sticker .sticker-icon {
+    color: #fff0cb;
+}
+
+#surprise-button {
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: transparent;
+    border: none;
+}
+
+/* =========================
+   Sticker Typography
+========================= */
+
+.sticker-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    line-height: 1.05;
+}
+
+.sticker-text small {
+    font-family: inherit;
+    font-size: clamp(11px, 1vw, 17px);
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: 1px;
+}
+
+.sticker-text strong {
+    font-family: inherit;
+    font-size: clamp(17px, 1.65vw, 27px);
+    font-weight: 900;
+    font-style: italic;
+}
+
+.artist-sticker .sticker-text strong {
+    font-size: clamp(14px, 1.35vw, 23px);
+    letter-spacing: -0.5px;
+}
+
+.nav-sticker .sticker-icon {
+    display: inline-block;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(25px, 2.4vw, 38px);
+    font-weight: 900;
+    font-style: normal;
+
+    transition: transform 0.25s ease;
+}
+
+/* =========================
+   Hover and Click
+========================= */
+
+.nav-sticker:hover,
+.nav-sticker:focus-visible {
+    transform:
+        translateY(-7px)
+        rotate(0deg)
+        scale(1.06);
+
+    filter:
+        drop-shadow(0 0 8px #FFD47788)
+        drop-shadow(0 0 15px #FFD47755)
+        drop-shadow(4px 6px 0 #302622);
+}
+
+.home-sticker:hover {
+    --sticker-color: #ffe09b;
+}
+
+.artist-sticker:hover {
+    --sticker-color: #e17558;
+}
+
+.home-sticker:hover .sticker-icon {
+    transform: translateX(-5px);
+}
+
+.artist-sticker:hover .sticker-icon {
+    transform: translateX(5px);
+}
+
+.nav-sticker:active {
+    transform:
+        translateY(3px)
+        rotate(0deg)
+        scale(0.96);
+
+    filter: drop-shadow(1px 2px 0 #302622);
+}
+
+.nav-sticker:focus-visible {
+    outline: 2px dashed #fff0b8;
+    outline-offset: 6px;
+}
+
+/* =========================
+   Smaller Screens
+========================= */
+
+@media (max-width: 600px) {
+
+    .sticker-navigation {
+        bottom: 2.5%;
+        left: 3%;
+        right: 3%;
+    }
+
+    .nav-sticker {
+        min-height: 55px;
+        padding: 12px 15px;
+        gap: 6px;
+    }
+
+    .home-sticker {
+        padding-left: 24px;
+    }
+
+    .artist-sticker .sticker-text {
+        margin-left: 0;
+    }
+
+    .artist-sticker .sticker-text::before,
+    .artist-sticker .sticker-text::after {
+        display: none;
+    }
+
+    .sticker-text small {
+        font-size: 10px;
+    }
+
+    .sticker-text strong {
+        font-size: 17px;
+    }
+
+    .artist-sticker .sticker-text strong {
+        font-size: 13px;
+    }
+
+    .nav-sticker .sticker-icon {
+        font-size: 24px;
+    }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nav-sticker,
+    .nav-sticker .sticker-icon,
+    .album-record {
+        transition: none;
+    }
+
+    .nav-sticker:hover,
+    .nav-sticker:active,
+    .nav-sticker:focus-visible {
+        transform: rotate(var(--rotation));
+    }
+
+    .nav-sticker:hover .sticker-icon,
+    .album-record:hover {
+        transform: none;
+    }
+}
+/* 隐藏 My Collection 左侧的小卡图标 */
+.artist-sticker .collection-icon {
+    display: none;
+}
+
+/* 重新调整文字和箭头的间距 */
+.artist-sticker {
+    justify-content: center;
+    gap: 20px;
+}
+/* 删除 My Collection 左侧的小卡图案 */
+.artist-sticker .sticker-text::before,
+.artist-sticker .sticker-text::after {
+    display: none;
+    content: none;
+}
+
+/* 删除原本为小卡预留的空间 */
+.artist-sticker .sticker-text {
+    margin-left: 0;
+}
+
+/* 调整按钮内部间距 */
+.artist-sticker {
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 24px;
+}
+/* My Collection — 右向箭头按钮 */
+
+.artist-sticker {
+    --sticker-color: #c95d48;
+    --rotation: 5deg;
+
+    padding: 17px 38px 17px 25px;
+    gap: 12px;
+
+    color: #fff0cb;
+}
+
+/* 与左侧按钮形成镜像 */
+.artist-sticker::before,
+.artist-sticker::after {
+    clip-path: polygon(
+        0% 9%,
+        75% 14%,
+        75% 0%,
+        100% 50%,
+        75% 100%,
+        75% 91%,
+        4% 86%
+    );
+}
+
+/* 添加与 HOME 对应的手绘下划线 */
+.artist-sticker .sticker-text strong {
+    position: relative;
+}
+
+.artist-sticker .sticker-text strong::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -5px;
+
+    height: 3px;
+    background: #fff0cb;
+
+    border-radius: 50%;
+    transform: rotate(3deg);
+}
+
+/* 右侧箭头 */
+.artist-sticker .sticker-icon {
+    color: #fff0cb;
+}
+
+/* Hover 效果 */
+.artist-sticker:hover {
+    --sticker-color: #e17558;
+}
+/* 单独调整 Beyond Sight 的位置 */
+.album-record[href="beyond-sight.html"] {
+    position: relative;
+    top: -1.4vw;
+}
+/* =========================
+   Album Guide Adjustment
+========================= */
+
+.album-guide {
+    font-size: clamp(10px, 1.15vw, 19px);
+    line-height: 1.35;
+}
+
+/* 开头介绍 */
+
+.album-guide .guide-intro {
+    font-size: inherit;
+    line-height: 1.35;
+    margin: 0 0 1vw;
+}
+
+/* 三个分类 */
+
+.album-guide .guide-categories {
+    margin: 0 0 1vw;
+}
+
+.album-guide .guide-categories p {
+    font-size: clamp(11px, 1.35vw, 23px);
+    line-height: 1.4;
+    margin: 0 0 0.35vw;
+    white-space: nowrap;
+}
+
+/* 小提示 */
+
+.album-guide .guide-tip {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.35;
+}
+
+.album-guide .guide-tip strong {
+    display: block;
+    font-size: clamp(12px, 1.35vw, 23px);
+    margin-bottom: 0.25vw;
+}
+
+.album-guide .guide-tip p {
+    font-size: inherit;
+    line-height: 1.35;
+    margin: 0 0 0.65vw;
+}
+
+.album-guide .guide-tip p:last-child {
+    margin-bottom: 0;
+}
